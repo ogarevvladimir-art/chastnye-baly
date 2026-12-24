@@ -267,7 +267,15 @@
   .portfolio-cover__arrow { grid-area: 1 / 2; font-size: 28px; }
 }
 @media (max-width: 599px) and (prefers-reduced-motion: no-preference) {
-  .portfolio__albums[data-strip] .portfolio-album { transition: transform .36s var(--ease-menu); }
+  /* The photo trails the paper slightly, returning to its original crop at rest. */
+  .portfolio__albums[data-strip] .portfolio-cover__book picture {
+    --distance: max(var(--offset), calc(-1 * var(--offset)));
+    transition: none;
+    opacity: calc(1 - .16 * var(--distance));
+  }
+  .portfolio__albums[data-strip] .portfolio-cover__book img {
+    transform: translateX(calc(-2.5% * var(--offset))) scale(calc(1 + .055 * var(--distance)));
+  }
 }
 /* Reserve a full photo row when the mast, title and legend cannot stack. */
 @media (min-width: 600px) and (min-height: 481px) and (max-height: 760px),
