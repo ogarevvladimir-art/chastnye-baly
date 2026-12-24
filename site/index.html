@@ -45,7 +45,7 @@
   <link rel="stylesheet" href="css/motion.css?v=75f14374b02e">
   <link rel="stylesheet" href="css/ore-variant.css?v=bcbf3a41c0dc">
   <link rel="stylesheet" href="css/music-poster.css?v=2254f555aca6">
-  <link rel="stylesheet" href="css/portfolio.css?v=200f06fb9867">
+  <link rel="stylesheet" href="css/portfolio.css?v=8ccf4b5db92f">
   <script>
     // --vw: 1 % ширины окна без полосы прокрутки (основа масштаба ролей, tokens.css).
     // Класс js — стартовые состояния анимаций (motion.css) и раскладки, которым нужен JS. Страховка:
@@ -64,17 +64,17 @@
   </script>
   <!-- Р-8: модули одним уровнем вместо цепочки. Только десктоп: там LCP — сборка «БАЛЫ» (ждёт модули, −0,65 с при замедлении);
        на телефоне LCP — фото hero, и ранние модули отнимают у него полосу (+0,26 с) -->
-  <link rel="modulepreload" href="js/main.js?v=09c1d47a550b" media="(min-width: 1024px)">
+  <link rel="modulepreload" href="js/main.js?v=c8b80f7353eb" media="(min-width: 1024px)">
   <link rel="modulepreload" href="js/motion.js?v=c1bf46445138" media="(min-width: 1024px)">
   <link rel="modulepreload" href="js/header.js?v=1410c84ea392" media="(min-width: 1024px)">
-  <link rel="modulepreload" href="js/menu.js?v=2e24573e41e9" media="(min-width: 1024px)">
+  <link rel="modulepreload" href="js/menu.js?v=e14898538a11" media="(min-width: 1024px)">
   <link rel="modulepreload" href="js/hf.js?v=4ef78d4e3bac" media="(min-width: 1024px)">
   <link rel="modulepreload" href="js/blocks.js?v=d8f52a217b23" media="(min-width: 1024px)">
   <link rel="modulepreload" href="js/portfolio.js?v=b8ff1c4ef4d0" media="(min-width: 1024px)">
   <link rel="modulepreload" href="js/music-poster.js?v=93996faaeaaf" media="(min-width: 1024px)">
   <link rel="modulepreload" href="js/states.js?v=ff75834c0694" media="(min-width: 1024px)">
   <link rel="modulepreload" href="js/switch.js?v=5fdc251fddc9" media="(min-width: 1024px)">
-  <script type="module" src="js/main.js?v=09c1d47a550b" onerror="__nojs()"></script>
+  <script type="module" src="js/main.js?v=c8b80f7353eb" onerror="__nojs()"></script>
 </head>
 <body>
   <a class="skip t-text" href="#main">К содержанию</a>
@@ -700,21 +700,21 @@
               </div>
               <div class="portfolio-story__plates" data-plates="portrait-center">
                 <picture>
-                  <source type="image/avif" srcset="img/evenings/omega-a-d-288.avif 288w, img/evenings/omega-a-d-432.avif 432w, img/evenings/omega-a-d-576.avif 576w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(30vw, 420px), 82vw">
-                  <source type="image/webp" srcset="img/evenings/omega-a-d-288.webp 288w, img/evenings/omega-a-d-432.webp 432w, img/evenings/omega-a-d-576.webp 576w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(30vw, 420px), 82vw">
-                  <img src="img/evenings/omega-a-d-288.jpg" srcset="img/evenings/omega-a-d-288.jpg 288w, img/evenings/omega-a-d-432.jpg 432w, img/evenings/omega-a-d-576.jpg 576w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(30vw, 420px), 82vw"
+                  <source type="image/avif" srcset="img/evenings/omega-a-d-288.avif 288w, img/evenings/omega-a-d-432.avif 432w, img/evenings/omega-a-d-576.avif 576w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(30vw, 420px), 100vw">
+                  <source type="image/webp" srcset="img/evenings/omega-a-d-288.webp 288w, img/evenings/omega-a-d-432.webp 432w, img/evenings/omega-a-d-576.webp 576w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(30vw, 420px), 100vw">
+                  <img src="img/evenings/omega-a-d-288.jpg" srcset="img/evenings/omega-a-d-288.jpg 288w, img/evenings/omega-a-d-432.jpg 432w, img/evenings/omega-a-d-576.jpg 576w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(30vw, 420px), 100vw"
                        width="288" height="360" alt="Омега бал: кавалеры во фраках танцуют на паркете" loading="lazy" decoding="async">
                 </picture>
                 <picture>
-                  <source type="image/avif" srcset="img/evenings/omega-c-d-288.avif 288w, img/evenings/omega-c-d-432.avif 432w, img/evenings/omega-c-d-576.avif 576w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(42vw, 588px), 100vw">
-                  <source type="image/webp" srcset="img/evenings/omega-c-d-288.webp 288w, img/evenings/omega-c-d-432.webp 432w, img/evenings/omega-c-d-576.webp 576w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(42vw, 588px), 100vw">
-                  <img src="img/evenings/omega-c-d-288.jpg" srcset="img/evenings/omega-c-d-288.jpg 288w, img/evenings/omega-c-d-432.jpg 432w, img/evenings/omega-c-d-576.jpg 576w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(42vw, 588px), 100vw"
+                  <source type="image/avif" srcset="img/evenings/omega-c-d-288.avif 288w, img/evenings/omega-c-d-432.avif 432w, img/evenings/omega-c-d-576.avif 576w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(42vw, 588px), 100vw">
+                  <source type="image/webp" srcset="img/evenings/omega-c-d-288.webp 288w, img/evenings/omega-c-d-432.webp 432w, img/evenings/omega-c-d-576.webp 576w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(42vw, 588px), 100vw">
+                  <img src="img/evenings/omega-c-d-288.jpg" srcset="img/evenings/omega-c-d-288.jpg 288w, img/evenings/omega-c-d-432.jpg 432w, img/evenings/omega-c-d-576.jpg 576w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(42vw, 588px), 100vw"
                        width="288" height="360" alt="Омега бал: пара танцует перед оркестром" loading="lazy" decoding="async">
                 </picture>
                 <picture>
-                  <source type="image/avif" srcset="img/evenings/omega-d-d-160.avif 160w, img/evenings/omega-d-d-240.avif 240w, img/evenings/omega-d-d-320.avif 320w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(23vw, 322px), 58vw">
-                  <source type="image/webp" srcset="img/evenings/omega-d-d-160.webp 160w, img/evenings/omega-d-d-240.webp 240w, img/evenings/omega-d-d-320.webp 320w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(23vw, 322px), 58vw">
-                  <img src="img/evenings/omega-d-d-160.jpg" srcset="img/evenings/omega-d-d-160.jpg 160w, img/evenings/omega-d-d-240.jpg 240w, img/evenings/omega-d-d-320.jpg 320w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(23vw, 322px), 58vw"
+                  <source type="image/avif" srcset="img/evenings/omega-d-d-160.avif 160w, img/evenings/omega-d-d-240.avif 240w, img/evenings/omega-d-d-320.avif 320w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(23vw, 322px), 100vw">
+                  <source type="image/webp" srcset="img/evenings/omega-d-d-160.webp 160w, img/evenings/omega-d-d-240.webp 240w, img/evenings/omega-d-d-320.webp 320w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(23vw, 322px), 100vw">
+                  <img src="img/evenings/omega-d-d-160.jpg" srcset="img/evenings/omega-d-d-160.jpg 160w, img/evenings/omega-d-d-240.jpg 240w, img/evenings/omega-d-d-320.jpg 320w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(23vw, 322px), 100vw"
                        width="160" height="200" alt="Омега бал: вход в зал с люстрой" loading="lazy" decoding="async">
                 </picture>
               </div>
@@ -758,21 +758,21 @@
               </div>
               <div class="portfolio-story__plates" data-plates="portrait-left">
                 <picture>
-                  <source type="image/avif" srcset="img/evenings/kashemir-b-d-480.avif 480w, img/evenings/kashemir-b-d-640.avif 640w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(45vw, 630px), 100vw">
-                  <source type="image/webp" srcset="img/evenings/kashemir-b-d-480.webp 480w, img/evenings/kashemir-b-d-640.webp 640w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(45vw, 630px), 100vw">
-                  <img src="img/evenings/kashemir-b-d-480.jpg" srcset="img/evenings/kashemir-b-d-480.jpg 480w, img/evenings/kashemir-b-d-640.jpg 640w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(45vw, 630px), 100vw"
+                  <source type="image/avif" srcset="img/evenings/kashemir-b-d-480.avif 480w, img/evenings/kashemir-b-d-640.avif 640w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(45vw, 630px), 100vw">
+                  <source type="image/webp" srcset="img/evenings/kashemir-b-d-480.webp 480w, img/evenings/kashemir-b-d-640.webp 640w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(45vw, 630px), 100vw">
+                  <img src="img/evenings/kashemir-b-d-480.jpg" srcset="img/evenings/kashemir-b-d-480.jpg 480w, img/evenings/kashemir-b-d-640.jpg 640w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(45vw, 630px), 100vw"
                        width="480" height="600" alt="«Кашемир и шелк»: артисты в костюмах в золотом зале дворца" loading="lazy" decoding="async">
                 </picture>
                 <picture>
-                  <source type="image/avif" srcset="img/evenings/kashemir-a-d-288.avif 288w, img/evenings/kashemir-a-d-432.avif 432w, img/evenings/kashemir-a-d-576.avif 576w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(28vw, 392px), 82vw">
-                  <source type="image/webp" srcset="img/evenings/kashemir-a-d-288.webp 288w, img/evenings/kashemir-a-d-432.webp 432w, img/evenings/kashemir-a-d-576.webp 576w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(28vw, 392px), 82vw">
-                  <img src="img/evenings/kashemir-a-d-288.jpg" srcset="img/evenings/kashemir-a-d-288.jpg 288w, img/evenings/kashemir-a-d-432.jpg 432w, img/evenings/kashemir-a-d-576.jpg 576w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(28vw, 392px), 82vw"
+                  <source type="image/avif" srcset="img/evenings/kashemir-a-d-288.avif 288w, img/evenings/kashemir-a-d-432.avif 432w, img/evenings/kashemir-a-d-576.avif 576w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(28vw, 392px), 100vw">
+                  <source type="image/webp" srcset="img/evenings/kashemir-a-d-288.webp 288w, img/evenings/kashemir-a-d-432.webp 432w, img/evenings/kashemir-a-d-576.webp 576w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(28vw, 392px), 100vw">
+                  <img src="img/evenings/kashemir-a-d-288.jpg" srcset="img/evenings/kashemir-a-d-288.jpg 288w, img/evenings/kashemir-a-d-432.jpg 432w, img/evenings/kashemir-a-d-576.jpg 576w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(28vw, 392px), 100vw"
                        width="288" height="360" alt="«Кашемир и шелк»: пары в вальсе в белом зале" loading="lazy" decoding="async">
                 </picture>
                 <picture>
-                  <source type="image/avif" srcset="img/evenings/kashemir-d-d-160.avif 160w, img/evenings/kashemir-d-d-240.avif 240w, img/evenings/kashemir-d-d-320.avif 320w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(23vw, 322px), 58vw">
-                  <source type="image/webp" srcset="img/evenings/kashemir-d-d-160.webp 160w, img/evenings/kashemir-d-d-240.webp 240w, img/evenings/kashemir-d-d-320.webp 320w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(23vw, 322px), 58vw">
-                  <img src="img/evenings/kashemir-d-d-160.jpg" srcset="img/evenings/kashemir-d-d-160.jpg 160w, img/evenings/kashemir-d-d-240.jpg 240w, img/evenings/kashemir-d-d-320.jpg 320w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(23vw, 322px), 58vw"
+                  <source type="image/avif" srcset="img/evenings/kashemir-d-d-160.avif 160w, img/evenings/kashemir-d-d-240.avif 240w, img/evenings/kashemir-d-d-320.avif 320w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(23vw, 322px), 100vw">
+                  <source type="image/webp" srcset="img/evenings/kashemir-d-d-160.webp 160w, img/evenings/kashemir-d-d-240.webp 240w, img/evenings/kashemir-d-d-320.webp 320w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(23vw, 322px), 100vw">
+                  <img src="img/evenings/kashemir-d-d-160.jpg" srcset="img/evenings/kashemir-d-d-160.jpg 160w, img/evenings/kashemir-d-d-240.jpg 240w, img/evenings/kashemir-d-d-320.jpg 320w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(23vw, 322px), 100vw"
                        width="160" height="200" alt="«Кашемир и шелк»: гости в белом зале под люстрой" loading="lazy" decoding="async">
                 </picture>
               </div>
@@ -816,21 +816,21 @@
               </div>
               <div class="portfolio-story__plates" data-plates="wide-first">
                 <picture>
-                  <source type="image/avif" srcset="img/evenings/la-luna-hall-400.avif 400w, img/evenings/la-luna-hall-800.avif 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(59vw, 826px), 100vw">
-                  <source type="image/webp" srcset="img/evenings/la-luna-hall-400.webp 400w, img/evenings/la-luna-hall-800.webp 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(59vw, 826px), 100vw">
-                  <img src="img/evenings/la-luna-hall-400.jpg" srcset="img/evenings/la-luna-hall-400.jpg 400w, img/evenings/la-luna-hall-800.jpg 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(59vw, 826px), 100vw"
+                  <source type="image/avif" srcset="img/evenings/la-luna-hall-400.avif 400w, img/evenings/la-luna-hall-800.avif 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(59vw, 826px), 100vw">
+                  <source type="image/webp" srcset="img/evenings/la-luna-hall-400.webp 400w, img/evenings/la-luna-hall-800.webp 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(59vw, 826px), 100vw">
+                  <img src="img/evenings/la-luna-hall-400.jpg" srcset="img/evenings/la-luna-hall-400.jpg 400w, img/evenings/la-luna-hall-800.jpg 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(59vw, 826px), 100vw"
                        width="400" height="266" alt="Накрытые столы под люстрой и золотистыми драпировками" loading="lazy" decoding="async">
                 </picture>
                 <picture>
-                  <source type="image/avif" srcset="img/evenings/la-luna-guests-400.avif 400w, img/evenings/la-luna-guests-800.avif 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(38vw, 532px), 82vw">
-                  <source type="image/webp" srcset="img/evenings/la-luna-guests-400.webp 400w, img/evenings/la-luna-guests-800.webp 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(38vw, 532px), 82vw">
-                  <img src="img/evenings/la-luna-guests-400.jpg" srcset="img/evenings/la-luna-guests-400.jpg 400w, img/evenings/la-luna-guests-800.jpg 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(38vw, 532px), 82vw"
+                  <source type="image/avif" srcset="img/evenings/la-luna-guests-400.avif 400w, img/evenings/la-luna-guests-800.avif 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(38vw, 532px), 100vw">
+                  <source type="image/webp" srcset="img/evenings/la-luna-guests-400.webp 400w, img/evenings/la-luna-guests-800.webp 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(38vw, 532px), 100vw">
+                  <img src="img/evenings/la-luna-guests-400.jpg" srcset="img/evenings/la-luna-guests-400.jpg 400w, img/evenings/la-luna-guests-800.jpg 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(38vw, 532px), 100vw"
                        width="400" height="267" alt="Гости у сцены за столами с цветами и свечами" loading="lazy" decoding="async">
                 </picture>
                 <picture>
-                  <source type="image/avif" srcset="img/evenings/la-luna-screen-400.avif 400w, img/evenings/la-luna-screen-800.avif 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(29vw, 406px), 82vw">
-                  <source type="image/webp" srcset="img/evenings/la-luna-screen-400.webp 400w, img/evenings/la-luna-screen-800.webp 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(29vw, 406px), 82vw">
-                  <img src="img/evenings/la-luna-screen-400.jpg" srcset="img/evenings/la-luna-screen-400.jpg 400w, img/evenings/la-luna-screen-800.jpg 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(29vw, 406px), 82vw"
+                  <source type="image/avif" srcset="img/evenings/la-luna-screen-400.avif 400w, img/evenings/la-luna-screen-800.avif 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(29vw, 406px), 100vw">
+                  <source type="image/webp" srcset="img/evenings/la-luna-screen-400.webp 400w, img/evenings/la-luna-screen-800.webp 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(29vw, 406px), 100vw">
+                  <img src="img/evenings/la-luna-screen-400.jpg" srcset="img/evenings/la-luna-screen-400.jpg 400w, img/evenings/la-luna-screen-800.jpg 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(29vw, 406px), 100vw"
                        width="400" height="267" alt="Гости за ужином смотрят фильм на большом экране" loading="lazy" decoding="async">
                 </picture>
               </div>
@@ -874,21 +874,21 @@
               </div>
               <div class="portfolio-story__plates" data-plates="reverse-first">
                 <picture>
-                  <source type="image/avif" srcset="img/evenings/osoboe-sobytie-tango-400.avif 400w, img/evenings/osoboe-sobytie-tango-800.avif 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(59vw, 826px), 100vw">
-                  <source type="image/webp" srcset="img/evenings/osoboe-sobytie-tango-400.webp 400w, img/evenings/osoboe-sobytie-tango-800.webp 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(59vw, 826px), 100vw">
-                  <img src="img/evenings/osoboe-sobytie-tango-400.jpg" srcset="img/evenings/osoboe-sobytie-tango-400.jpg 400w, img/evenings/osoboe-sobytie-tango-800.jpg 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(59vw, 826px), 100vw"
+                  <source type="image/avif" srcset="img/evenings/osoboe-sobytie-tango-400.avif 400w, img/evenings/osoboe-sobytie-tango-800.avif 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(59vw, 826px), 100vw">
+                  <source type="image/webp" srcset="img/evenings/osoboe-sobytie-tango-400.webp 400w, img/evenings/osoboe-sobytie-tango-800.webp 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(59vw, 826px), 100vw">
+                  <img src="img/evenings/osoboe-sobytie-tango-400.jpg" srcset="img/evenings/osoboe-sobytie-tango-400.jpg 400w, img/evenings/osoboe-sobytie-tango-800.jpg 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(59vw, 826px), 100vw"
                        width="400" height="267" alt="Партнёр поддерживает танцовщицу в глубоком наклоне" loading="lazy" decoding="async">
                 </picture>
                 <picture>
-                  <source type="image/avif" srcset="img/evenings/osoboe-sobytie-salon-400.avif 400w, img/evenings/osoboe-sobytie-salon-800.avif 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(38vw, 532px), 82vw">
-                  <source type="image/webp" srcset="img/evenings/osoboe-sobytie-salon-400.webp 400w, img/evenings/osoboe-sobytie-salon-800.webp 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(38vw, 532px), 82vw">
-                  <img src="img/evenings/osoboe-sobytie-salon-400.jpg" srcset="img/evenings/osoboe-sobytie-salon-400.jpg 400w, img/evenings/osoboe-sobytie-salon-800.jpg 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(38vw, 532px), 82vw"
+                  <source type="image/avif" srcset="img/evenings/osoboe-sobytie-salon-400.avif 400w, img/evenings/osoboe-sobytie-salon-800.avif 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(38vw, 532px), 100vw">
+                  <source type="image/webp" srcset="img/evenings/osoboe-sobytie-salon-400.webp 400w, img/evenings/osoboe-sobytie-salon-800.webp 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(38vw, 532px), 100vw">
+                  <img src="img/evenings/osoboe-sobytie-salon-400.jpg" srcset="img/evenings/osoboe-sobytie-salon-400.jpg 400w, img/evenings/osoboe-sobytie-salon-800.jpg 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(38vw, 532px), 100vw"
                        width="400" height="267" alt="Музыканты и танцующие пары в круглом зале виллы" loading="lazy" decoding="async">
                 </picture>
                 <picture>
-                  <source type="image/avif" srcset="img/evenings/osoboe-sobytie-table-400.avif 400w, img/evenings/osoboe-sobytie-table-800.avif 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(29vw, 406px), 82vw">
-                  <source type="image/webp" srcset="img/evenings/osoboe-sobytie-table-400.webp 400w, img/evenings/osoboe-sobytie-table-800.webp 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(29vw, 406px), 82vw">
-                  <img src="img/evenings/osoboe-sobytie-table-400.jpg" srcset="img/evenings/osoboe-sobytie-table-400.jpg 400w, img/evenings/osoboe-sobytie-table-800.jpg 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(29vw, 406px), 82vw"
+                  <source type="image/avif" srcset="img/evenings/osoboe-sobytie-table-400.avif 400w, img/evenings/osoboe-sobytie-table-800.avif 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(29vw, 406px), 100vw">
+                  <source type="image/webp" srcset="img/evenings/osoboe-sobytie-table-400.webp 400w, img/evenings/osoboe-sobytie-table-800.webp 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(29vw, 406px), 100vw">
+                  <img src="img/evenings/osoboe-sobytie-table-400.jpg" srcset="img/evenings/osoboe-sobytie-table-400.jpg 400w, img/evenings/osoboe-sobytie-table-800.jpg 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(29vw, 406px), 100vw"
                        width="400" height="266" alt="Праздничная сервировка у высоких окон виллы" loading="lazy" decoding="async">
                 </picture>
               </div>
@@ -933,21 +933,21 @@
               </div>
               <div class="portfolio-story__plates" data-plates="reverse-last">
                 <picture>
-                  <source type="image/avif" srcset="img/evenings/secret-ball-hands-400.avif 400w, img/evenings/secret-ball-hands-800.avif 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(38vw, 532px), 82vw">
-                  <source type="image/webp" srcset="img/evenings/secret-ball-hands-400.webp 400w, img/evenings/secret-ball-hands-800.webp 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(38vw, 532px), 82vw">
-                  <img src="img/evenings/secret-ball-hands-400.jpg" srcset="img/evenings/secret-ball-hands-400.jpg 400w, img/evenings/secret-ball-hands-800.jpg 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(38vw, 532px), 82vw"
+                  <source type="image/avif" srcset="img/evenings/secret-ball-hands-400.avif 400w, img/evenings/secret-ball-hands-800.avif 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(38vw, 532px), 100vw">
+                  <source type="image/webp" srcset="img/evenings/secret-ball-hands-400.webp 400w, img/evenings/secret-ball-hands-800.webp 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(38vw, 532px), 100vw">
+                  <img src="img/evenings/secret-ball-hands-400.jpg" srcset="img/evenings/secret-ball-hands-400.jpg 400w, img/evenings/secret-ball-hands-800.jpg 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(38vw, 532px), 100vw"
                        width="400" height="267" alt="Гости поднимают руки под люстрой бального зала" loading="lazy" decoding="async">
                 </picture>
                 <picture>
-                  <source type="image/avif" srcset="img/evenings/secret-ball-music-400.avif 400w, img/evenings/secret-ball-music-800.avif 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(29vw, 406px), 82vw">
-                  <source type="image/webp" srcset="img/evenings/secret-ball-music-400.webp 400w, img/evenings/secret-ball-music-800.webp 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(29vw, 406px), 82vw">
-                  <img src="img/evenings/secret-ball-music-400.jpg" srcset="img/evenings/secret-ball-music-400.jpg 400w, img/evenings/secret-ball-music-800.jpg 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(29vw, 406px), 82vw"
+                  <source type="image/avif" srcset="img/evenings/secret-ball-music-400.avif 400w, img/evenings/secret-ball-music-800.avif 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(29vw, 406px), 100vw">
+                  <source type="image/webp" srcset="img/evenings/secret-ball-music-400.webp 400w, img/evenings/secret-ball-music-800.webp 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(29vw, 406px), 100vw">
+                  <img src="img/evenings/secret-ball-music-400.jpg" srcset="img/evenings/secret-ball-music-400.jpg 400w, img/evenings/secret-ball-music-800.jpg 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(29vw, 406px), 100vw"
                        width="400" height="266" alt="Струнные музыканты играют в зале за освещённым дверным проёмом" loading="lazy" decoding="async">
                 </picture>
                 <picture>
-                  <source type="image/avif" srcset="img/evenings/secret-ball-waltz-400.avif 400w, img/evenings/secret-ball-waltz-800.avif 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(59vw, 826px), 100vw">
-                  <source type="image/webp" srcset="img/evenings/secret-ball-waltz-400.webp 400w, img/evenings/secret-ball-waltz-800.webp 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(59vw, 826px), 100vw">
-                  <img src="img/evenings/secret-ball-waltz-400.jpg" srcset="img/evenings/secret-ball-waltz-400.jpg 400w, img/evenings/secret-ball-waltz-800.jpg 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(59vw, 826px), 100vw"
+                  <source type="image/avif" srcset="img/evenings/secret-ball-waltz-400.avif 400w, img/evenings/secret-ball-waltz-800.avif 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(59vw, 826px), 100vw">
+                  <source type="image/webp" srcset="img/evenings/secret-ball-waltz-400.webp 400w, img/evenings/secret-ball-waltz-800.webp 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(59vw, 826px), 100vw">
+                  <img src="img/evenings/secret-ball-waltz-400.jpg" srcset="img/evenings/secret-ball-waltz-400.jpg 400w, img/evenings/secret-ball-waltz-800.jpg 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(59vw, 826px), 100vw"
                        width="400" height="266" alt="Пары танцуют под люстрой и расписным потолком" loading="lazy" decoding="async">
                 </picture>
               </div>
@@ -991,21 +991,21 @@
               </div>
               <div class="portfolio-story__plates" data-plates="reverse-middle">
                 <picture>
-                  <source type="image/avif" srcset="img/evenings/bal-innovatsiy-couples-400.avif 400w, img/evenings/bal-innovatsiy-couples-800.avif 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(29vw, 406px), 82vw">
-                  <source type="image/webp" srcset="img/evenings/bal-innovatsiy-couples-400.webp 400w, img/evenings/bal-innovatsiy-couples-800.webp 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(29vw, 406px), 82vw">
-                  <img src="img/evenings/bal-innovatsiy-couples-400.jpg" srcset="img/evenings/bal-innovatsiy-couples-400.jpg 400w, img/evenings/bal-innovatsiy-couples-800.jpg 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(29vw, 406px), 82vw"
+                  <source type="image/avif" srcset="img/evenings/bal-innovatsiy-couples-400.avif 400w, img/evenings/bal-innovatsiy-couples-800.avif 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(29vw, 406px), 100vw">
+                  <source type="image/webp" srcset="img/evenings/bal-innovatsiy-couples-400.webp 400w, img/evenings/bal-innovatsiy-couples-800.webp 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(29vw, 406px), 100vw">
+                  <img src="img/evenings/bal-innovatsiy-couples-400.jpg" srcset="img/evenings/bal-innovatsiy-couples-400.jpg 400w, img/evenings/bal-innovatsiy-couples-800.jpg 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(29vw, 406px), 100vw"
                        width="400" height="267" alt="Пары танцуют в свете прожекторов перед сценой" loading="lazy" decoding="async">
                 </picture>
                 <picture>
-                  <source type="image/avif" srcset="img/evenings/bal-innovatsiy-orchestra-400.avif 400w, img/evenings/bal-innovatsiy-orchestra-800.avif 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(59vw, 826px), 100vw">
-                  <source type="image/webp" srcset="img/evenings/bal-innovatsiy-orchestra-400.webp 400w, img/evenings/bal-innovatsiy-orchestra-800.webp 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(59vw, 826px), 100vw">
-                  <img src="img/evenings/bal-innovatsiy-orchestra-400.jpg" srcset="img/evenings/bal-innovatsiy-orchestra-400.jpg 400w, img/evenings/bal-innovatsiy-orchestra-800.jpg 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(59vw, 826px), 100vw"
+                  <source type="image/avif" srcset="img/evenings/bal-innovatsiy-orchestra-400.avif 400w, img/evenings/bal-innovatsiy-orchestra-800.avif 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(59vw, 826px), 100vw">
+                  <source type="image/webp" srcset="img/evenings/bal-innovatsiy-orchestra-400.webp 400w, img/evenings/bal-innovatsiy-orchestra-800.webp 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(59vw, 826px), 100vw">
+                  <img src="img/evenings/bal-innovatsiy-orchestra-400.jpg" srcset="img/evenings/bal-innovatsiy-orchestra-400.jpg 400w, img/evenings/bal-innovatsiy-orchestra-800.jpg 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(59vw, 826px), 100vw"
                        width="400" height="266" alt="Дирижёр и симфонический оркестр на сцене «Бала инноваций»" loading="lazy" decoding="async">
                 </picture>
                 <picture>
-                  <source type="image/avif" srcset="img/evenings/bal-innovatsiy-lines-400.avif 400w, img/evenings/bal-innovatsiy-lines-800.avif 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(38vw, 532px), 82vw">
-                  <source type="image/webp" srcset="img/evenings/bal-innovatsiy-lines-400.webp 400w, img/evenings/bal-innovatsiy-lines-800.webp 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(38vw, 532px), 82vw">
-                  <img src="img/evenings/bal-innovatsiy-lines-400.jpg" srcset="img/evenings/bal-innovatsiy-lines-400.jpg 400w, img/evenings/bal-innovatsiy-lines-800.jpg 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(38vw, 532px), 82vw"
+                  <source type="image/avif" srcset="img/evenings/bal-innovatsiy-lines-400.avif 400w, img/evenings/bal-innovatsiy-lines-800.avif 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(38vw, 532px), 100vw">
+                  <source type="image/webp" srcset="img/evenings/bal-innovatsiy-lines-400.webp 400w, img/evenings/bal-innovatsiy-lines-800.webp 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(38vw, 532px), 100vw">
+                  <img src="img/evenings/bal-innovatsiy-lines-400.jpg" srcset="img/evenings/bal-innovatsiy-lines-400.jpg 400w, img/evenings/bal-innovatsiy-lines-800.jpg 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(38vw, 532px), 100vw"
                        width="400" height="267" alt="Два ряда гостей стоят лицом друг к другу по сторонам паркета" loading="lazy" decoding="async">
                 </picture>
               </div>
@@ -1051,21 +1051,21 @@
               </div>
               <div class="portfolio-story__plates" data-plates="wide-last">
                 <picture>
-                  <source type="image/avif" srcset="img/evenings/istoriya-ego-sluzhanki-cast-400.avif 400w, img/evenings/istoriya-ego-sluzhanki-cast-800.avif 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(38vw, 532px), 82vw">
-                  <source type="image/webp" srcset="img/evenings/istoriya-ego-sluzhanki-cast-400.webp 400w, img/evenings/istoriya-ego-sluzhanki-cast-800.webp 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(38vw, 532px), 82vw">
-                  <img src="img/evenings/istoriya-ego-sluzhanki-cast-400.jpg" srcset="img/evenings/istoriya-ego-sluzhanki-cast-400.jpg 400w, img/evenings/istoriya-ego-sluzhanki-cast-800.jpg 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(38vw, 532px), 82vw"
+                  <source type="image/avif" srcset="img/evenings/istoriya-ego-sluzhanki-cast-400.avif 400w, img/evenings/istoriya-ego-sluzhanki-cast-800.avif 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(38vw, 532px), 100vw">
+                  <source type="image/webp" srcset="img/evenings/istoriya-ego-sluzhanki-cast-400.webp 400w, img/evenings/istoriya-ego-sluzhanki-cast-800.webp 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(38vw, 532px), 100vw">
+                  <img src="img/evenings/istoriya-ego-sluzhanki-cast-400.jpg" srcset="img/evenings/istoriya-ego-sluzhanki-cast-400.jpg 400w, img/evenings/istoriya-ego-sluzhanki-cast-800.jpg 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(38vw, 532px), 100vw"
                        width="400" height="300" alt="Участники премьеры на сцене перед экраном с названием сериала" loading="lazy" decoding="async">
                 </picture>
                 <picture>
-                  <source type="image/avif" srcset="img/evenings/istoriya-ego-sluzhanki-foyer-400.avif 400w, img/evenings/istoriya-ego-sluzhanki-foyer-800.avif 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(29vw, 406px), 82vw">
-                  <source type="image/webp" srcset="img/evenings/istoriya-ego-sluzhanki-foyer-400.webp 400w, img/evenings/istoriya-ego-sluzhanki-foyer-800.webp 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(29vw, 406px), 82vw">
-                  <img src="img/evenings/istoriya-ego-sluzhanki-foyer-400.jpg" srcset="img/evenings/istoriya-ego-sluzhanki-foyer-400.jpg 400w, img/evenings/istoriya-ego-sluzhanki-foyer-800.jpg 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(29vw, 406px), 82vw"
+                  <source type="image/avif" srcset="img/evenings/istoriya-ego-sluzhanki-foyer-400.avif 400w, img/evenings/istoriya-ego-sluzhanki-foyer-800.avif 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(29vw, 406px), 100vw">
+                  <source type="image/webp" srcset="img/evenings/istoriya-ego-sluzhanki-foyer-400.webp 400w, img/evenings/istoriya-ego-sluzhanki-foyer-800.webp 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(29vw, 406px), 100vw">
+                  <img src="img/evenings/istoriya-ego-sluzhanki-foyer-400.jpg" srcset="img/evenings/istoriya-ego-sluzhanki-foyer-400.jpg 400w, img/evenings/istoriya-ego-sluzhanki-foyer-800.jpg 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(29vw, 406px), 100vw"
                        width="400" height="266" alt="Зеркало с афишей сериала в обрамлении цветов и свечей" loading="lazy" decoding="async">
                 </picture>
                 <picture>
-                  <source type="image/avif" srcset="img/evenings/istoriya-ego-sluzhanki-aisle-400.avif 400w, img/evenings/istoriya-ego-sluzhanki-aisle-800.avif 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(59vw, 826px), 100vw">
-                  <source type="image/webp" srcset="img/evenings/istoriya-ego-sluzhanki-aisle-400.webp 400w, img/evenings/istoriya-ego-sluzhanki-aisle-800.webp 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(59vw, 826px), 100vw">
-                  <img src="img/evenings/istoriya-ego-sluzhanki-aisle-400.jpg" srcset="img/evenings/istoriya-ego-sluzhanki-aisle-400.jpg 400w, img/evenings/istoriya-ego-sluzhanki-aisle-800.jpg 800w" sizes="auto, (min-width: 480px) and (orientation: landscape) min(59vw, 826px), 100vw"
+                  <source type="image/avif" srcset="img/evenings/istoriya-ego-sluzhanki-aisle-400.avif 400w, img/evenings/istoriya-ego-sluzhanki-aisle-800.avif 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(59vw, 826px), 100vw">
+                  <source type="image/webp" srcset="img/evenings/istoriya-ego-sluzhanki-aisle-400.webp 400w, img/evenings/istoriya-ego-sluzhanki-aisle-800.webp 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(59vw, 826px), 100vw">
+                  <img src="img/evenings/istoriya-ego-sluzhanki-aisle-400.jpg" srcset="img/evenings/istoriya-ego-sluzhanki-aisle-400.jpg 400w, img/evenings/istoriya-ego-sluzhanki-aisle-800.jpg 800w" sizes="auto, (max-width: 599px) 100vw, (max-width: 1023px) and (max-height: 540px) 100vw, (orientation: landscape) min(59vw, 826px), 100vw"
                        width="400" height="300" alt="Танцевальные пары выступают в проходе между рядами кинозала" loading="lazy" decoding="async">
                 </picture>
               </div>

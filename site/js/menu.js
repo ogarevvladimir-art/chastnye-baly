@@ -59,19 +59,26 @@ export function initMenu() {
     requestAnimationFrame(() => first?.focus({ preventScroll: true }));
   }
 
-  function close({ returnFocus = true } = {}) {
+  function close(target = null) {
     if (!isOpen()) return;
+    const fromTop = scrollY === 0;
     menu.dataset.state = "closing";
     setPage(false);
     html.classList.remove("is-locked");
     btn.setAttribute("aria-expanded", "false");
     btn.setAttribute("aria-label", "Меню");
     scramble("Меню");
-    if (returnFocus) btn.focus({ preventScroll: true });
+    if (!target) btn.focus({ preventScroll: true });
     closeTimer = setTimeout(() => {
       menu.dataset.state = "closed";
       menu.inert = true;
       delete html.dataset.menu;
+      // The first smooth scroll can stall when mobile Chrome unlocks the page.
+      // Retry only if the original link is still current and the hero never left.
+      if (target && fromTop && scrollY < innerHeight && location.hash === `#${target.id}`
+          && target.getBoundingClientRect().top >= innerHeight) {
+        target.scrollIntoView({ behavior: "instant", block: "start" });
+      }
     }, reducedMotion.matches ? 150 : CLOSE_MS);
   }
 
@@ -85,11 +92,11 @@ export function initMenu() {
     const target = document.querySelector(a.getAttribute("href"));
     if (!target) return;
     e.preventDefault();
-    close({ returnFocus: false });
+    close(target);
     history.pushState(null, "", a.getAttribute("href"));
-    target.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
     if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
     target.focus({ preventScroll: true });
+    target.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
   });
 
   document.addEventListener("keydown", (e) => {
