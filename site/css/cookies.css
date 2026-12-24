@@ -1,0 +1,54 @@
+/* Per-page notice. Keep the menu and modal viewer above the notice. */
+.cookie-notice:not([hidden]) {
+  position: fixed;
+  z-index: 35;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: min(570px, calc(100% - 2 * var(--margin)));
+  padding: 12px 16px 12px 22px;
+  background: var(--c-panel);
+  color: var(--c-text-ink);
+  box-shadow: 0 3px 24px #06060626;
+  border: 1px solid var(--c-line-panel);
+  font-size: 11px;
+  line-height: 1.5;
+}
+html[data-menu] .cookie-notice:not([hidden]) { display: none; }
+.cookie-notice a {
+  color: var(--c-terra);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cookie-notice button {
+  min-height: 44px;
+  text-transform: uppercase;
+  padding: 0 18px;
+  background: var(--c-slate);
+  color: var(--c-greige-light);
+}
+.cookie-notice button:hover { background: var(--c-terra); color: var(--c-greige-light); }
+.cookie-notice :focus-visible { outline: 2px solid var(--c-text-ink); }
+html:has(.cookie-notice:not([hidden])) { scroll-padding-bottom: 110px; }
+body:has(.cookie-notice:not([hidden])) { padding-bottom: 104px; }
+@media (max-width: 749px) {
+  .cookie-notice:not([hidden]) {
+    flex-direction: column;
+    align-items: stretch;
+    width: min(420px, 100% - 24px);
+    padding: 12px;
+    gap: 10px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  html:has(.cookie-notice:not([hidden])) { scroll-padding-bottom: 156px; }
+  body:has(.cookie-notice:not([hidden])) { padding-bottom: 152px; }
+}
+/* Leave the mobile title and film control clear while the notice is on screen. */
+@media (max-width: 1023px) {
+  .cookie-notice:not([hidden]) ~ main :is(.hf__track, .s-hero__toggle) {
+    translate: 0 calc(-1 * min(110px, max(0px, 100svh - 68vw - 245px)));
+  }
+}

@@ -1,10 +1,10 @@
 // Меню: шторка на весь экран (CSS — layout.css, состояния data-state). «Меню» ↔ «Закрыть» перебором букв за 0,2 с.
 // Фокус удерживается в шапке и меню, Esc закрывает и возвращает фокус на кнопку, скролл страницы заблокирован без прыжка
-// (scrollbar-gutter: stable на время блокировки). Пункт закрывает шторку и сразу ведёт к якорю, «Связаться» — открывает лист формы.
+// (scrollbar-gutter: stable на время блокировки). Menu links close the overlay before navigating to the target.
 // Пока меню открыто, страница под ним (main, подвал, «К содержанию») — inert: вне меню остаётся только шапка с «Закрыть».
 // Пункт, по которому кликнули, помечается data-picked: на десктопе его гигант уезжает со шторкой, остальные скрыты (layout.css).
 
-import { reducedMotion } from "./motion.js";
+import { reducedMotion } from "./motion.js?v=c1bf46445138";
 
 const LETTERS = "АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЭЮЯ";
 const CLOSE_MS = 750;
@@ -82,11 +82,6 @@ export function initMenu() {
     const a = e.target.closest('a[href^="#"]');
     if (!a) return;
     a.dataset.picked = "";
-    // «Связаться» открывает лист формы (form.js): здесь только закрыть шторку
-    if (a.hasAttribute("data-form")) {
-      close({ returnFocus: false });
-      return;
-    }
     const target = document.querySelector(a.getAttribute("href"));
     if (!target) return;
     e.preventDefault();

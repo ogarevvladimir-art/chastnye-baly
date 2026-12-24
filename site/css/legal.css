@@ -1,0 +1,98 @@
+/* Standalone documents and the error page share the site's type and colours. */
+html { scroll-padding-top: 20px; }
+body { padding: 0 var(--x0); }
+.document-nav, .document-head, .document-part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  column-gap: 4vw;
+}
+.document-nav {
+  padding-block: 18px;
+  align-items: center;
+  border-bottom: 1px solid var(--c-line-panel);
+}
+footer .document-nav {
+  border-top: 1px solid var(--c-line-panel);
+  border-bottom: 0;
+  margin-top: 56px;
+}
+.document-links { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.document-nav a, .document-nav [aria-current] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  width: fit-content;
+}
+.document-nav [aria-current] { color: var(--c-terra); text-decoration: underline; text-underline-offset: 5px; }
+.document-head { padding-block: clamp(52px, 7vw, 130px); }
+.document-head h1 {
+  font: normal clamp(48px, 8.6vw, 164px)/.97 var(--ff-serif);
+  letter-spacing: -.055em;
+  margin-left: -.035em;
+}
+.document-head h1 em { color: var(--c-terra); }
+.document-head p { padding-top: 8px; }
+.document-part {
+  border-top: 1px solid var(--c-line-panel);
+  padding-block: clamp(24px, 3vw, 52px);
+}
+.document-part h2 { color: var(--c-terra); padding-top: 5px; }
+.document-copy {
+  font: 400 clamp(18px, 1.6vw, 26px)/1.42 var(--ff-serif);
+  max-width: 62ch;
+  overflow-wrap: anywhere;
+}
+.document-copy p + p { margin-top: .75em; }
+.document-copy a { text-decoration: underline; text-underline-offset: .15em; text-decoration-thickness: 1px; }
+a:hover { color: var(--c-terra); }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.not-found { display: flex; flex-direction: column; min-height: 100svh; }
+.not-found header {
+  padding-block: 26px;
+  border-bottom: 1px solid var(--c-line-panel);
+}
+.not-found main {
+  margin-block: auto;
+  padding-block: 40px;
+  display: grid;
+  grid-template-columns: 41% 1fr;
+  align-items: baseline;
+}
+.not-found .t-giant, .not-found em { color: var(--c-terra); }
+.not-found .t-h2 { line-height: .96; }
+.not-found main > a {
+  grid-column: -2;
+  justify-self: start;
+  margin-top: clamp(24px, 4vw, 72px);
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  min-height: var(--tap);
+  border-bottom: 1px solid currentColor;
+}
+@media (max-width: 599px) {
+  .not-found main { grid-template-columns: 1fr; }
+  .not-found .t-giant { margin-bottom: 32px; }
+  .not-found .t-h2, .not-found main > a { margin-left: 12%; }
+}
+@media (min-width: 600px) and (max-height: 700px) {
+  .not-found main { padding-block: 24px; }
+  .not-found main > a { margin-top: 20px; }
+}
+@media (max-width: 799px) {
+  .document-nav, .document-head, .document-part { grid-template-columns: minmax(0, 1fr); }
+  .document-nav { padding-block: 8px; }
+  .document-links { gap: 0 16px; }
+  .document-nav .t-text, .document-nav.t-text { font-size: 11px; }
+  .document-head, .document-part { row-gap: 20px; }
+  .document-head h1 { font-size: clamp(40px, 13vw, 96px); }
+  footer .document-nav { margin-top: 24px; }
+}
+@media print {
+  body { padding: 0; background: white !important; color: black; }
+  .document-nav { display: none; }
+  .document-head, .document-part { display: block; padding-block: 10pt; }
+  .document-head h1 { font-size: 28pt; margin-top: 8pt; }
+  .document-part h2 { break-after: avoid; margin-bottom: 6pt; }
+  .document-copy { font-size: 12pt; max-width: none; }
+}

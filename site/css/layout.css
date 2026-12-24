@@ -23,10 +23,7 @@
   transform: none;
 }
 
-/* ---------- Шапка ----------
-   Единственный fixed-элемент: логотип и «Меню» на всех ширинах (П-01). Фона нет (поверх фото и полей). «Над светлым» — по частям:
-   data-over="light" у логотипа или «Меню», под серединой которых светлая зона (header.js, data-header="light"): часть Ink, смена 0,2 с. */
-
+/* Fixed header. Its centre lets the underlying page receive clicks. */
 .site-header {
   position: fixed;
   inset: 0 0 auto;
@@ -34,12 +31,25 @@
   height: var(--header-h);
   color: var(--c-greige-light);
   --c-logo: var(--c-greige);
-  transition: color 0.2s var(--ease-state);
+  pointer-events: none;
 }
 
-html:not([data-menu]) .site-header__logo[data-over="light"],
-html:not([data-menu]) .site-header__menu[data-over="light"] {
-  color: var(--c-text-ink);
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 120px;
+  background: linear-gradient(rgb(6 6 6 / .4), transparent);
+  opacity: var(--shade, 0);
+}
+
+.site-header__logo,
+.site-header__menu { pointer-events: auto; }
+
+html[data-menu] .site-header::before { opacity: 0; }
+
+.site-header[data-panel]::before {
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--paper));
 }
 
 .site-header__in {
@@ -52,6 +62,19 @@ html:not([data-menu]) .site-header__menu[data-over="light"] {
   padding-inline: var(--header-pad);
 }
 
+/* Show the ink layer only on the light part of the underlying panel. */
+.site-header__ink {
+  display: none;
+  position: absolute;
+  inset: 0;
+  max-width: none;
+  padding-inline: calc(var(--header-pad) + max(0px, (100% - var(--page-max)) / 2));
+  color: var(--c-text-ink);
+  clip-path: polygon(evenodd, 0 0, var(--paper));
+}
+
+html:not([data-menu]) .site-header[data-panel] .site-header__ink { display: flex; }
+
 /* Логотип 94 × 36 */
 .site-header__logo {
   display: block;
@@ -59,13 +82,13 @@ html:not([data-menu]) .site-header__menu[data-over="light"] {
   transition: color 0.2s var(--ease-state);
 }
 
-.site-header__logo .logo {
+.site-header .logo {
   width: 94px;
   height: auto;
 }
 
 /* «Меню» ↔ «Закрыть»: ширина кнопки — по «Закрыть», слово у правого края, зона нажатия 96 / 112 × 44 до края экрана */
-.site-header__menu {
+:is(.site-header__menu, .site-header__ink-label) {
   display: grid;
   align-items: center;
   justify-items: end;
@@ -98,14 +121,14 @@ html:not([data-menu]) .site-header__menu[data-over="light"] {
 }
 
 @media (min-width: 600px) {
-  .site-header__menu {
+  :is(.site-header__menu, .site-header__ink-label) {
     min-width: calc(112px - var(--header-pad));
   }
 }
 
 /* Десктоп: «Меню» 16 */
 @media (min-width: 1024px) {
-  .site-header__menu {
+  :is(.site-header__menu, .site-header__ink-label) {
     font-size: 16px;
     line-height: 1.25;
   }
@@ -188,6 +211,11 @@ html.is-locked {
   font-size: 12px;
   line-height: 1.3;
   color: var(--c-greige-70);
+}
+
+@media (max-width: 539px) {
+  .menu__contacts { flex-direction: column; gap: 0; }
+  .menu__contacts a { margin-block: 0; width: fit-content; max-width: 100%; overflow-wrap: anywhere; }
 }
 
 .menu[data-state="open"] .menu__contacts,

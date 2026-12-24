@@ -129,12 +129,20 @@ export async function initMotion(root = document) {
   await fontsOf(giants);
   // Страховка (index.html) уже включила no-motion — страница видна целиком, входы не запускаем
   if (off()) return still();
-  giants.forEach(splitGiant);
+  // Measure only nearby lettering. Far-away words must not delay the hero.
+  const prepare = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) {
+      prepare.unobserve(e.target);
+      splitGiant(e.target);
+    }
+  }, { rootMargin: "600px 0px" });
+  giants.forEach((el) => prepare.observe(el));
 
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
       if (!e.isIntersecting) continue;
       io.unobserve(e.target);
+      if (e.target.hasAttribute("data-giant")) splitGiant(e.target);
       play(e.target);
     }
   }, { rootMargin: "0px 0px -10% 0px" });

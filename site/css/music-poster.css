@@ -1,0 +1,122 @@
+.music-track { scroll-margin-top: calc(-1 * var(--header-h)); }
+.music-track[data-pin]::after { content: ""; display: block; height: calc(var(--steps) * 75svh); }
+.music-track[data-pin] .music-poster { position: sticky; top: 0; }
+.music-poster {
+  position: relative;
+  color: var(--c-greige-light);
+  padding-top: 50px;
+  --pad: clamp(16px, 2.75vw, 56px);
+  max-width: var(--page-max); margin: auto; min-height: 100svh;
+  display: grid; grid-template-rows: auto minmax(260px, 1fr) auto;
+}
+.music-poster__transport { display: flex; align-items: center; justify-content: space-between; padding-inline: var(--pad); }
+
+.music-poster__opening {
+  --display: min(8.3vw, 17svh, 160px);
+  position: relative; z-index: 1; pointer-events: none;
+  padding: clamp(20px, 7.6svh, 72px) var(--pad) 0;
+}
+.music-poster__opening h2 {
+  margin: .25em 0 -.25em; color: var(--c-greige);
+  font: 400 var(--display)/.82 var(--ff-serif); letter-spacing: -.046em;
+}
+.music-poster__opening h2 span { display: block; }
+.music-poster__opening h2 span + span { margin-left: 25.5%; }
+.music-poster__intro { position: absolute; left: 67%; top: 47%; max-width: min(28%, 420px); }
+.music-poster__rail {
+  display: flex; min-width: 0; overflow-x: auto; overflow-y: hidden;
+  overscroll-behavior-x: contain; scrollbar-width: none; cursor: grab; user-select: none;
+}
+.music-poster__rail::-webkit-scrollbar { display: none; }
+.music-poster__rail:active { cursor: grabbing; }
+.music-poster__strip, .music-poster__deck { display: contents; }
+.music-poster__stage {
+  flex: 0 0 100%; position: relative; background: var(--c-ink);
+  --photo-left: 24%; --photo-right: 26%;
+  display: grid; grid-template-columns: minmax(0, 1fr); align-items: end; padding: 0 var(--pad) clamp(8px, 2svh, 24px);
+}
+.music-poster__stage picture {
+  position: absolute; inset: 0 var(--photo-right) 7% var(--photo-left);
+  overflow: hidden;
+}
+.music-poster__brass { --photo-left: 33%; --photo-right: 27%; }
+.music-poster__band { --photo-left: 15%; --photo-right: 29%; }
+.music-poster__stage img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.music-poster__symphonic img { object-position: 49% 42%; }
+.music-poster__brass img { object-position: 60% 27%; }
+.music-poster__band img { object-position: 50% 21%; }
+.music-poster__stage picture::after, .music-poster__stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.music-poster__stage picture::after {
+  background: linear-gradient(to bottom,
+    rgb(var(--surf-rgb) / 1) 0%, rgb(var(--surf-rgb) / .78) 10%,
+    rgb(var(--surf-rgb) / .12) 26%, rgb(var(--surf-rgb) / .02) 34%,
+    rgb(var(--surf-rgb) / .09) 40%, rgb(var(--surf-rgb) / .36) 50%,
+    rgb(var(--surf-rgb) / .63) 60%, rgb(var(--surf-rgb) / .78) 80%,
+    rgb(var(--surf-rgb) / .95) 100%);
+}
+.music-poster__stage::after { z-index: 2; background: var(--c-ink); opacity: var(--shade, 0); }
+.music-poster__caption {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 22.5%;
+  grid-template-rows: auto auto; align-items: end; gap: 10px 3%;
+}
+.music-poster__frame-number { position: absolute; left: 0; bottom: calc(100% + clamp(10px, 2.4svh, 24px)); }
+.music-poster__caption h3 {
+  grid-row: 1 / 3; margin: 0; color: var(--c-greige-light);
+  font: 700 min(5.75vw, 12.8svh, 114px)/.87 var(--ff-sans);
+  text-transform: uppercase; letter-spacing: -.065em;
+}
+.music-poster__caption h3 span { display: inline-block; margin-left: .72em; }
+.music-poster__brass .music-poster__caption h3 span { margin-left: .38em; }
+.music-poster__caption .music-poster__repertoire { align-self: end; color: var(--c-greige-light); }
+.music-poster__description { grid-column: 2; max-width: 47ch; }
+.music-poster__transport { justify-self: end; width: clamp(210px, 25%, 420px); gap: 6px; min-height: 44px; }
+.music-poster__transport button { width: 44px; height: 44px; border: 0; padding: 0; color: inherit; background: none; cursor: pointer; font: 24px/1 system-ui; }
+.music-poster__transport button:disabled { opacity: .32; cursor: default; }
+.music-poster__position { --progress: 0%; flex: 1; min-width: 0; height: 44px; margin: 0; cursor: ew-resize; appearance: none; background: transparent; }
+.music-poster__position::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(to right, var(--c-terracotta) var(--progress), var(--c-line-link) var(--progress)); }
+.music-poster__position::-webkit-slider-thumb { appearance: none; width: 32px; height: 4px; margin-top: -1px; background: var(--c-terracotta-hover); }
+.music-poster__position::-moz-range-track { height: 2px; background: var(--c-line-link); }
+.music-poster__position::-moz-range-progress, .music-poster__position::-moz-range-thumb { background: var(--c-terracotta-hover); }
+.music-poster__stack { display: block; overflow: clip; touch-action: pan-y pinch-zoom; }
+.music-poster__stack .music-poster__strip { display: block; height: 100%; }
+.music-poster__stack .music-poster__deck {
+  position: relative; display: block; isolation: isolate; overflow: hidden; height: 100%;
+}
+.music-poster__stack .music-poster__stage { position: absolute; inset: 0; transform-origin: 50% 0; will-change: transform; backface-visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .music-poster__rail[data-entered] .music-poster__deck { animation: music-poster-arrive .85s var(--ease-reveal) both; }
+  @keyframes music-poster-arrive { from { opacity: .55; transform: perspective(1400px) translateY(3%) rotateX(3deg) scale(.985); } }
+}
+.music-poster :focus-visible { outline: 2px solid var(--c-terracotta-hover); outline-offset: -2px; }
+@media (max-width: 1023px) {
+  .music-poster__opening { --display: min(11.8vw, 16svh); padding-top: clamp(15px, 3svh, 30px); }
+  .music-poster__opening h2 { margin-bottom: .06em; }
+  .music-poster__opening h2 span + span { margin-left: 14%; }
+  .music-poster__intro { position: static; margin: 10px 0 12px auto; max-width: min(70%, 43ch); }
+  .music-poster__stage { padding-bottom: 6px; grid-template-rows: minmax(130px, 1fr) auto; align-items: stretch; }
+  .music-poster__stage picture { position: relative; inset: auto; width: 77%; margin-left: 15%; min-height: 0; }
+  .music-poster__brass picture { width: 67%; margin-left: 23%; }
+  .music-poster__band picture { width: 80%; margin-left: 8%; }
+  .music-poster__stage img { position: absolute; inset: 0; }
+  .music-poster__caption { grid-template-columns: minmax(0, 1fr) 34%; margin-top: -2.6vw; gap: 7px 3%; }
+  .music-poster__caption h3 { font-size: min(4.95vw, 10svh); align-self: start; }
+  .music-poster__frame-number { bottom: calc(100% + 10px); }
+  .music-poster__caption .music-poster__repertoire { margin-top: 4vw; }
+  .music-poster__transport { width: clamp(190px, 36%, 290px); }
+}
+@media (max-width: 599px) {
+  .music-poster { padding-top: 44px; }
+  .music-poster__opening { --display: 11.9vw; padding-top: 8px; }
+  .music-poster__opening h2 span + span { margin-left: 12%; }
+  .music-poster__intro { max-width: 78%; font-size: 10px; }
+  .music-poster__stage { grid-template-rows: minmax(90px, 1fr) auto; }
+  .music-poster__caption { display: block; margin-top: -4.5vw; }
+  .music-poster__caption h3 { font-size: 7.5vw; }
+  .music-poster__stage picture, .music-poster__brass picture, .music-poster__band picture { width: 88%; margin-left: auto; }
+  .music-poster__brass picture { width: 80%; }
+  .music-poster__caption .music-poster__repertoire { margin-top: 11px; }
+  .music-poster__description { margin: 7px 0 0 auto; max-width: 86%; }
+  .music-poster__frame-number { bottom: calc(100% + 8px); }
+  .music-poster__transport { width: 53%; }
+}
+.music-poster__transport[hidden] { display: none; }

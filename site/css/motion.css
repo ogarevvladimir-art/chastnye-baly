@@ -11,6 +11,29 @@
   .js:not(.no-motion) [data-photo]:not([data-in]) img {
     transform: scale(1.1);
   }
+
+  /* Independent translate leaves the desktop hover transforms available. */
+  .js:not(.no-motion) .fmt[data-half="private"] .fmt__title {
+    translate: 0 calc(var(--fmt-copy-entry, 0) * var(--fmt-title-travel, 24px));
+  }
+
+  .js:not(.no-motion) .fmt[data-half="private"] :is(.fmt__meta, .fmt__plus) {
+    translate: 0 calc(var(--fmt-copy-entry, 0) * 28px);
+  }
+
+  .js:not(.no-motion) .fmt[data-half="private"] .fmt__photo {
+    clip-path: inset(calc(var(--fmt-photo-entry, 0) * 12%) 0 0);
+  }
+
+  .js:not(.no-motion) .fmt[data-half="private"] .fmt__photo img {
+    transform: scale(calc(1 + var(--fmt-photo-entry, 0) * 0.09));
+  }
+
+  @media (min-width: 1024px) {
+    .fmt[data-half="private"] {
+      --fmt-title-travel: 64px;
+    }
+  }
 }
 
 /* Буквы гиганта: растяжение от левого края буквы */

@@ -1,12 +1,4 @@
-// Hero → Форматы, десктоп (≥ 1024). Заметка 223:2260.
-//  · data-docked на .hf — слово БАЛЫ дошло до шва (низ sticky-слова упёрся в низ дорожки): только тогда наведение
-//    опускает его на y 313 Форматов.
-//  · data-seam на .hf — пройдена половина пути слова к шву: «ЧАСТНЫЕ» и «↓» гаснут (переход 0,3 с, не скраб).
-//  · data-state на Форматах: rest / private / corporate. Мышь — наведение на половину; клавиатура — фокус внутри половины;
-//    касание на широком экране — тап по половине.
-//  · --drop на .hf (Д2, «в экран») — верх «БАЛЫ» в наведении от верха Форматов: 313s, но буквы не выше, чем на 24 под самым
-//    высоким описанием (одна высота для обоих наведений). Если название в наведении попадает под колонку описания (1024),
-//    оно встаёт на 24 под описание, слово — на 73s ниже названия. --lw-p / --lw-c — ширины «Обсудить … →»: колонка не уже ссылки.
+// Hero seam and the two scroll-selected ball formats.
 
 const DOCK_TRAVEL = 1.0436; // путь слова до шва, em гиганта: (528 → 887) / 344
 const CAP = 0.05; // от верха строки «БАЛЫ» (lh 0,85) до верха букв, em
@@ -19,29 +11,54 @@ export function initHF() {
   const word = hf.querySelector(".hf__word");
   const halves = [...formats.querySelectorAll(".fmt")];
   const desk = matchMedia("(min-width: 1024px)");
-  const fine = matchMedia("(hover: hover) and (pointer: fine)");
+  const scene = hf.closest(".hf-scroll");
+  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+  const [priv, corp] = halves;
+  const privatePhoto = priv.querySelector(".fmt__photo");
 
-  const flag = (name, on) => (on ? (hf.dataset[name] = "") : delete hf.dataset[name]);
+  const flag = (name, on) => hf.toggleAttribute("data-" + name, on);
 
+  const clamp = (value) => Math.max(0, Math.min(1, value));
+  const pinnedStart = () => scene.getBoundingClientRect().top + scrollY + formats.offsetTop;
+  const pinnedTravel = () => scene.offsetHeight - hf.offsetHeight;
+  let progress = 0;
   let raf = 0;
   const check = () => {
     raf = 0;
-    if (!desk.matches) {
-      flag("docked", false);
-      flag("seam", false);
-      return;
+    // Sample geometry before updating styles, including on a fast change of direction.
+    const height = document.documentElement.clientHeight;
+    const remaining = (top, end) => clamp((top / height - end) / (1 - end));
+    const copy = remaining(priv.getBoundingClientRect().top, 0.08);
+    const photo = remaining(privatePhoto.getBoundingClientRect().top, 0.54);
+
+    if (desk.matches) {
+      const t = clamp(((scrollY - pinnedStart()) / Math.max(1, pinnedTravel()) - 0.16) / 0.68);
+      const remain = track.getBoundingClientRect().bottom - word.getBoundingClientRect().bottom;
+      const fs = parseFloat(getComputedStyle(track).fontSize);
+      // Hold the two readable endpoints and ease the shared edge through the middle.
+      progress = motion.matches ? t * t * (3 - 2 * t) : Number(t >= 0.5);
+      formats.style.setProperty("--fmt-progress", progress.toFixed(5));
+      const state = progress < 0.5 ? "private" : "corporate";
+      if (formats.dataset.state !== state) {
+        formats.dataset.state = state;
+        hf.dataset.formats = state;
+      }
+      flag("docked", remain < 1);
+      flag("seam", remain < (DOCK_TRAVEL * fs) / 2);
+    } else if (motion.matches) {
+      const arrival = clamp(corp.getBoundingClientRect().top / height);
+      corp.style.setProperty("--fmt-arrival", arrival.toFixed(4));
     }
-    const remain = track.getBoundingClientRect().bottom - word.getBoundingClientRect().bottom;
-    const fs = parseFloat(getComputedStyle(track).fontSize);
-    flag("docked", remain < 1);
-    flag("seam", remain < (DOCK_TRAVEL * fs) / 2);
+    if (motion.matches) {
+      priv.style.setProperty("--fmt-copy-entry", copy.toFixed(4));
+      privatePhoto.style.setProperty("--fmt-photo-entry", photo.toFixed(4));
+    }
   };
   const schedule = () => raf || (raf = requestAnimationFrame(check));
   addEventListener("scroll", schedule, { passive: true });
   addEventListener("resize", schedule);
-  check();
+  motion.addEventListener("change", schedule);
 
-  const [priv, corp] = halves;
   const part = (half, sel) => half.querySelector(sel);
   const place = () => {
     for (const name of ["--drop", "--lw-p", "--lw-c"]) hf.style.removeProperty(name);
@@ -66,27 +83,95 @@ export function initHF() {
   new ResizeObserver(place).observe(formats);
   document.fonts.ready.then(place);
 
-  const set = (state) => {
-    if (!desk.matches) state = "rest";
-    formats.dataset.state = state;
-    state === "rest" ? delete hf.dataset.formats : (hf.dataset.formats = state);
+  // In the stacked layout, let even a tall card finish scrolling before the next covers it.
+  const cardHeight = new ResizeObserver(() => {
+    if (!desk.matches) priv.style.setProperty("--private-height", priv.offsetHeight + "px");
+  });
+  cardHeight.observe(priv);
+
+  const layout = () => {
+    scene.toggleAttribute("data-pin", desk.matches);
+    if (!desk.matches) {
+      formats.dataset.state = "rest";
+      delete hf.dataset.formats;
+      flag("docked", false);
+      flag("seam", false);
+    }
+    check();
+  };
+  layout();
+  desk.addEventListener("change", layout);
+
+  // Bring a keyboard-focused link to its fully readable endpoint.
+  formats.addEventListener("focusin", (event) => {
+    const half = event.target.closest(".fmt");
+    if (!desk.matches || !half || !event.target.matches(":focus-visible")) return;
+    const target = half === corp ? 1 : 0;
+    if (progress !== target) {
+      window.scrollTo({ top: pinnedStart() + target * pinnedTravel(), behavior: "instant" });
+    }
+  });
+
+  initHeroFilm(hf, motion);
+}
+
+function initHeroFilm(hf, motion) {
+  const film = hf.querySelector(".s-hero__film");
+  const button = hf.querySelector(".s-hero__toggle");
+  if (!film || !button || !film.canPlayType("video/mp4")) return;
+
+  const portrait = matchMedia("(orientation: portrait)");
+  let visible = false;
+  let enabled = motion.matches && !navigator.connection?.saveData;
+  const sync = () => {
+    if (!enabled || !visible || document.hidden) {
+      film.pause();
+      return;
+    }
+    const src = portrait.matches ? "img/hero/ball-mobile.mp4" : "img/hero/ball.mp4";
+    if (film.getAttribute("src") !== src) {
+      film.removeAttribute("data-ready");
+      film.src = src;
+    }
+    film.play().catch((err) => {
+      if (err.name === "NotAllowedError") enabled = false;
+    });
   };
 
-  for (const half of halves) {
-    half.addEventListener("pointerenter", (e) => {
-      if (e.pointerType === "mouse") set(half.dataset.half);
-    });
-    half.addEventListener("focusin", () => set(half.dataset.half));
-    half.addEventListener("click", (e) => {
-      if (fine.matches || !desk.matches || e.target.closest("a")) return;
-      set(formats.dataset.state === half.dataset.half ? "rest" : half.dataset.half);
-    });
-  }
-  formats.addEventListener("pointerleave", (e) => {
-    if (e.pointerType === "mouse" && !formats.contains(document.activeElement)) set("rest");
+  const update = () => {
+    button.toggleAttribute("data-playing", !film.paused);
+    button.setAttribute("aria-label", film.paused ? "Воспроизвести видео" : "Приостановить видео");
+  };
+  film.addEventListener("playing", () => {
+    film.toggleAttribute("data-ready", true);
+    update();
   });
-  formats.addEventListener("focusout", (e) => {
-    if (!formats.contains(e.relatedTarget) && !formats.matches(":hover")) set("rest");
+  film.addEventListener("pause", update);
+  // WebKit can pause during its native loop seek. Respect manual and offscreen pauses.
+  film.addEventListener("seeked", () => {
+    if (film.paused && film.currentTime < 0.25 && enabled) sync();
   });
-  desk.addEventListener("change", () => set("rest"));
+  film.addEventListener("error", () => {
+    film.removeAttribute("data-ready");
+    button.hidden = true;
+    enabled = false;
+  });
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    enabled = film.paused;
+    sync();
+  });
+  motion.addEventListener("change", () => {
+    if (!motion.matches) {
+      enabled = false;
+      sync();
+    }
+  });
+  portrait.addEventListener("change", sync);
+  document.addEventListener("visibilitychange", sync);
+  new IntersectionObserver(([entry]) => {
+    // The pinned formats keep the bottom edge of the hero at y = 0.
+    visible = entry.intersectionRatio >= 0.01;
+    sync();
+  }, { threshold: 0.01 }).observe(film);
 }
