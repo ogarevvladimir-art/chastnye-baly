@@ -299,7 +299,7 @@
   .portfolio__albums[data-strip] .portfolio-cover__book img { transform: none; }
 }
 
-.portfolio-reader__bar { display: flex; justify-content: space-between; gap: 16px; }
+.portfolio-reader__bar { display: flex; justify-content: space-between; gap: var(--sp-16); }
 /* Stories expand inline with native details when modal enhancement is unavailable. */
 .portfolio-album[open] { grid-column: 1 / -1; }
 .portfolio-album[open] > summary { max-width: 640px; }
@@ -337,7 +337,7 @@ html:has(.portfolio-reader[open]) { overflow: hidden; }
   min-height: var(--tap);
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--sp-12);
 }
 
 .portfolio-reader__paging { display: flex; align-items: center; }
@@ -354,7 +354,7 @@ html:has(.portfolio-reader[open]) { overflow: hidden; }
    The rest of the album stays in normal flow below the spread. */
 .portfolio-story {
   --gutter: var(--gap-heading);
-  --inset: clamp(14px, 3.5svh, 52px);
+  --inset: min(var(--gap-heading), 3.6svh);
   padding-bottom: var(--gutter);
 }
 .portfolio-story__spread {
@@ -365,10 +365,10 @@ html:has(.portfolio-reader[open]) { overflow: hidden; }
   padding-block: var(--inset);
   max-height: calc(100svh - var(--tap) - 13px);
 }
-.portfolio-story__head .t-label { color: var(--c-terracotta); letter-spacing: .25em; }
+.portfolio-story__head .t-label { color: var(--c-terracotta); text-wrap: balance; }
 .portfolio-story__title {
-  margin-top: clamp(10px, 1.8svh, 24px);
-  font: 400 min(6.35vw, 9.5svh, 130px)/.95 var(--ff-serif);
+  margin-top: min(var(--gap-copy), 2.5svh);
+  font: 400 min(var(--fs-heading), 6.6vw, 10.5svh, 130px)/.98 var(--ff-serif);
   letter-spacing: var(--tracking-serif);
   text-wrap: balance;
 }
@@ -378,7 +378,7 @@ html:has(.portfolio-reader[open]) { overflow: hidden; }
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 2svh;
+  gap: min(var(--gap-copy), 2svh);
 }
 .portfolio-story__notes p { max-width: 46ch; text-wrap: pretty; }
 .portfolio-story picture { overflow: hidden; }
@@ -393,11 +393,11 @@ html:has(.portfolio-reader[open]) { overflow: hidden; }
 .portfolio-story__facts {
   display: grid;
   grid-template-columns: max-content 1fr;
-  column-gap: clamp(16px, 2vw, 36px);
+  column-gap: var(--gap-copy);
 }
 .portfolio-story__facts li {
   border-top: 1px solid var(--c-line-link);
-  padding-block: min(1.5svh, 22px);
+  padding-block: min(1.5svh, var(--sp-16));
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
@@ -406,15 +406,15 @@ html:has(.portfolio-reader[open]) { overflow: hidden; }
 .portfolio-story__facts li:last-child { padding-bottom: 0; }
 .portfolio-story__facts b {
   font: 400 min(4.8vw, 7svh, 88px)/.92 var(--ff-serif);
-  letter-spacing: -.055em;
+  letter-spacing: var(--tracking-serif);
 }
 /* Each set keeps its image order and native aspect ratios. */
 .portfolio-story__plates {
   display: grid;
   align-items: start;
-  gap: clamp(18px, 3.2vw, 48px);
+  gap: clamp(var(--sp-24), 3.2vw, var(--sp-48));
   max-width: 1380px;
-  margin: clamp(32px, 6vw, 100px) auto 0;
+  margin: var(--section-end) auto 0;
 }
 .portfolio-story__plates picture { min-width: 0; }
 @media (min-width: 600px), (min-width: 480px) and (orientation: landscape) {
@@ -493,7 +493,7 @@ html:has(.portfolio-reader[open]) { overflow: hidden; }
   [data-plates="reverse-last"] picture:last-child { justify-self: end; }
 }
 @media (max-width: 599px) and (orientation: portrait), (max-width: 479px) {
-  .portfolio-story__plates { gap: clamp(24px, 7vw, 44px); }
+  .portfolio-story__plates { gap: var(--gap-heading); }
   [data-plates^="portrait"] {
     max-width: max(160px, .8 * (100svh - var(--tap) - 13px - 2 * var(--gutter)));
   }
@@ -523,11 +523,14 @@ html:has(.portfolio-reader[open]) { overflow: hidden; }
   .portfolio-story__facts b { font-size: min(4.5vw, 6svh); }
 }
 @media (max-width: 759px) {
-  .portfolio-story__head .t-label { letter-spacing: .14em; }
-  .portfolio-story__notes .t-text { font-size: var(--fs-label); line-height: 1.32; }
-  .portfolio-story__facts { column-gap: 12px; }
+  .portfolio-story__head .t-label { letter-spacing: .25em; }
+  .portfolio-story__facts {
+    column-gap: var(--sp-12);
+    font-size: var(--fs-label);
+    line-height: var(--lh-label);
+  }
   .portfolio-story__facts li { padding-block: .8svh; }
-  .portfolio-story__facts b { font-size: min(7vw, 3.6svh); }
+  .portfolio-story__facts b { font-size: min(8.2vw, 4svh); }
 }
 
 /* Portrait phones: the full text comes first. */
@@ -536,11 +539,11 @@ html:has(.portfolio-reader[open]) { overflow: hidden; }
   .portfolio-story__spread {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto minmax(0, 1fr);
-    padding-block: 2svh;
-    row-gap: 1.8svh;
+    padding-block: var(--gap-copy);
+    row-gap: var(--gap-heading);
   }
-  .portfolio-story__title { font-size: min(11.5vw, 5.5svh); margin-top: 1.2svh; }
-  .portfolio-story__notes { grid-area: 2 / 1; gap: 1.8svh; }
+  .portfolio-story__title { font-size: min(var(--fs-heading), 13.4vw, 6.25svh); margin-top: var(--sp-16); }
+  .portfolio-story__notes { grid-area: 2 / 1; gap: var(--gap-copy); }
   .portfolio-story__notes p { max-width: none; }
   .portfolio-story__spread > picture { grid-area: 3 / 1; }
   .portfolio-story__spread > picture img { object-position: left top; transform-origin: left top; }
@@ -551,23 +554,32 @@ html:has(.portfolio-reader[open]) { overflow: hidden; }
     max-height: calc(100svh - var(--tap) - 1px);
     padding-block: 1.6svh;
     row-gap: 1.4svh;
-    column-gap: 16px;
+    column-gap: var(--sp-16);
   }
-  .portfolio-story__title { font-size: min(9.8vw, 5svh); margin-top: 6px; }
+  .portfolio-story__title { font-size: min(11.5vw, 5.5svh); margin-top: var(--sp-8); }
   .portfolio-story__notes { gap: 1.4svh; }
-  .portfolio-story__notes .t-text { font-size: var(--fs-label); line-height: 1.22; letter-spacing: 0; }
+  .portfolio-story__notes .t-text { line-height: 1.32; }
   .portfolio-story__facts li { padding-block: .65svh; }
   .portfolio-story__facts b { font-size: min(6vw, 3.5svh); }
+}
+/* Tighten only where a long introduction competes with the photograph. */
+@media (max-width: 759px) and (max-height: 650px),
+       (max-width: 359px) and (max-height: 740px),
+       (max-width: 619px) and (max-height: 760px) and (min-width: 550px) {
+  .portfolio-story__notes .t-text { font-size: var(--fs-label); line-height: 1.32; }
+}
+@media (max-height: 540px), (max-width: 350px) and (max-height: 610px) {
+  .portfolio-story__notes .t-text { font-size: var(--fs-label); line-height: 1.22; letter-spacing: 0; }
 }
 /* Portrait tablets have room for a full-width plate below the two text columns. */
 @media (min-width: 600px) and (max-aspect-ratio: 11/10) and (min-height: 761px) {
   .portfolio-story__spread {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: auto auto minmax(0, 1fr);
-    padding-block: 2.5svh;
-    row-gap: 2.5svh;
+    padding-block: var(--gap-copy);
+    row-gap: var(--gap-heading);
   }
-  .portfolio-story__title { font-size: 5.6vw; }
+  .portfolio-story__title { font-size: 6.1vw; }
   .portfolio-story__notes { display: contents; }
   .portfolio-story__notes p { grid-area: 1 / 2 / 3 / 3; }
   .portfolio-story__facts { grid-area: 2 / 1; align-self: end; }
@@ -590,14 +602,23 @@ html:has(.portfolio-reader[open]) { overflow: hidden; }
   .portfolio-story__head .t-label { letter-spacing: .04em; line-height: 1.2; }
   .portfolio-story__title { font-size: min(4.3vw, 7svh); }
   .portfolio-story__facts li { grid-template-columns: auto 1fr; column-gap: 6px; }
-  .portfolio-story__facts b { padding-right: 3px; }
+  .portfolio-story__facts b { font-size: 16px; }
 }
 @media (max-width: 350px) {
   .portfolio-reader__bar button { gap: 5px; font-size: var(--fs-label); }
   .portfolio-reader__paging button { font-size: 22px; }
 }
-/* A fourth caption competes with the photograph on small, short phones. */
-@media (max-width: 449px) and (max-height: 610px) {
+/* Keep the long title with four facts to three lines on portrait phones. */
+@media (max-width: 549px) and (min-height: 541px) {
+  .portfolio-story__spread:has(li:nth-child(4)) {
+    row-gap: min(var(--sp-16), 2svh);
+    & .portfolio-story__title { font-size: min(10.5vw, 5svh); margin-top: var(--sp-12); }
+    & .portfolio-story__facts li { padding-block: .6svh; }
+    & .portfolio-story__facts b { font-size: min(6.4vw, 3.2svh); }
+  }
+}
+/* Share the bottom row when the screen is too short to stack the photograph. */
+@media (max-width: 359px) and (max-height: 740px), (max-width: 449px) and (max-height: 610px) {
   .portfolio-story__spread:has(li:nth-child(4)) {
     grid-template-columns: 1fr minmax(128px, 46%);
     column-gap: 10px;
