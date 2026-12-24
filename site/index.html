@@ -36,16 +36,16 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/unbounded-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/old-standard-regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/tokens.css?v=71c90de29991">
-  <link rel="stylesheet" href="css/base.css?v=b83adacde6f9">
-  <link rel="stylesheet" href="css/cookies.css?v=4232b08926f4">
+  <link rel="stylesheet" href="css/tokens.css?v=45c55479446a">
+  <link rel="stylesheet" href="css/base.css?v=aac37a4ac258">
+  <link rel="stylesheet" href="css/cookies.css?v=de4da7a4e086">
   <script defer src="js/cookies.js?v=e01eb24d90d1"></script>
-  <link rel="stylesheet" href="css/layout.css?v=55ab3a589ebd">
-  <link rel="stylesheet" href="css/blocks.css?v=c1785da6ef61">
+  <link rel="stylesheet" href="css/layout.css?v=9eea14ba4ea6">
+  <link rel="stylesheet" href="css/blocks.css?v=34fa5ed86829">
   <link rel="stylesheet" href="css/motion.css?v=75f14374b02e">
-  <link rel="stylesheet" href="css/ore-variant.css?v=a9d197d3e127">
-  <link rel="stylesheet" href="css/music-poster.css?v=c0ea18fe401e">
-  <link rel="stylesheet" href="css/portfolio.css?v=388a4de6e33e">
+  <link rel="stylesheet" href="css/ore-variant.css?v=bcbf3a41c0dc">
+  <link rel="stylesheet" href="css/music-poster.css?v=2254f555aca6">
+  <link rel="stylesheet" href="css/portfolio.css?v=642f0889e8c3">
   <script>
     // --vw: 1 % ширины окна без полосы прокрутки (основа масштаба ролей, tokens.css).
     // Класс js — стартовые состояния анимаций (motion.css) и раскладки, которым нужен JS. Страховка:
@@ -64,17 +64,17 @@
   </script>
   <!-- Р-8: модули одним уровнем вместо цепочки. Только десктоп: там LCP — сборка «БАЛЫ» (ждёт модули, −0,65 с при замедлении);
        на телефоне LCP — фото hero, и ранние модули отнимают у него полосу (+0,26 с) -->
-  <link rel="modulepreload" href="js/main.js?v=19fd5f4284cb" media="(min-width: 1024px)">
+  <link rel="modulepreload" href="js/main.js?v=09c1d47a550b" media="(min-width: 1024px)">
   <link rel="modulepreload" href="js/motion.js?v=c1bf46445138" media="(min-width: 1024px)">
   <link rel="modulepreload" href="js/header.js?v=1410c84ea392" media="(min-width: 1024px)">
   <link rel="modulepreload" href="js/menu.js?v=2e24573e41e9" media="(min-width: 1024px)">
   <link rel="modulepreload" href="js/hf.js?v=4ef78d4e3bac" media="(min-width: 1024px)">
   <link rel="modulepreload" href="js/blocks.js?v=d8f52a217b23" media="(min-width: 1024px)">
-  <link rel="modulepreload" href="js/portfolio.js?v=fe61b0317769" media="(min-width: 1024px)">
+  <link rel="modulepreload" href="js/portfolio.js?v=b8ff1c4ef4d0" media="(min-width: 1024px)">
   <link rel="modulepreload" href="js/music-poster.js?v=93996faaeaaf" media="(min-width: 1024px)">
   <link rel="modulepreload" href="js/states.js?v=ff75834c0694" media="(min-width: 1024px)">
   <link rel="modulepreload" href="js/switch.js?v=5fdc251fddc9" media="(min-width: 1024px)">
-  <script type="module" src="js/main.js?v=19fd5f4284cb" onerror="__nojs()"></script>
+  <script type="module" src="js/main.js?v=09c1d47a550b" onerror="__nojs()"></script>
 </head>
 <body>
   <a class="skip t-text" href="#main">К содержанию</a>
@@ -665,9 +665,9 @@
             <summary class="portfolio-cover" aria-label="Открыть альбом. Омега бал">
               <span class="portfolio-cover__book">
                 <picture>
-                  <source type="image/avif" srcset="img/evenings/omega-cover-600.avif 600w, img/evenings/omega-cover-1200.avif 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, 50vw">
-                  <source type="image/webp" srcset="img/evenings/omega-cover-600.webp 600w, img/evenings/omega-cover-1200.webp 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, 50vw">
-                  <img src="img/evenings/omega-cover-600.jpg" srcset="img/evenings/omega-cover-600.jpg 600w, img/evenings/omega-cover-1200.jpg 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, 50vw"
+                  <source type="image/avif" srcset="img/evenings/omega-cover-600.avif 600w, img/evenings/omega-cover-1200.avif 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, (min-width: 600px) 50vw, calc(100vw - 32px)">
+                  <source type="image/webp" srcset="img/evenings/omega-cover-600.webp 600w, img/evenings/omega-cover-1200.webp 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, (min-width: 600px) 50vw, calc(100vw - 32px)">
+                  <img src="img/evenings/omega-cover-600.jpg" srcset="img/evenings/omega-cover-600.jpg 600w, img/evenings/omega-cover-1200.jpg 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, (min-width: 600px) 50vw, calc(100vw - 32px)"
                        width="600" height="400" alt="" loading="lazy" decoding="async">
                 </picture>
               </span>
@@ -724,9 +724,9 @@
             <summary class="portfolio-cover" aria-label="Открыть альбом. Рождественский бал «Кашемир и&nbsp;шелк»">
               <span class="portfolio-cover__book">
                 <picture>
-                  <source type="image/avif" srcset="img/evenings/kashemir-cover-600.avif 600w, img/evenings/kashemir-cover-1200.avif 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, 50vw">
-                  <source type="image/webp" srcset="img/evenings/kashemir-cover-600.webp 600w, img/evenings/kashemir-cover-1200.webp 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, 50vw">
-                  <img src="img/evenings/kashemir-cover-600.jpg" srcset="img/evenings/kashemir-cover-600.jpg 600w, img/evenings/kashemir-cover-1200.jpg 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, 50vw"
+                  <source type="image/avif" srcset="img/evenings/kashemir-cover-600.avif 600w, img/evenings/kashemir-cover-1200.avif 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, (min-width: 600px) 50vw, calc(100vw - 32px)">
+                  <source type="image/webp" srcset="img/evenings/kashemir-cover-600.webp 600w, img/evenings/kashemir-cover-1200.webp 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, (min-width: 600px) 50vw, calc(100vw - 32px)">
+                  <img src="img/evenings/kashemir-cover-600.jpg" srcset="img/evenings/kashemir-cover-600.jpg 600w, img/evenings/kashemir-cover-1200.jpg 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, (min-width: 600px) 50vw, calc(100vw - 32px)"
                        width="600" height="400" alt="«Кашемир и шелк»: выступление на сцене дворцового театра" loading="lazy" decoding="async">
                 </picture>
               </span>
@@ -782,9 +782,9 @@
             <summary class="portfolio-cover" aria-label="Открыть альбом. Бал «LA LUNA»">
               <span class="portfolio-cover__book">
                 <picture>
-                  <source type="image/avif" srcset="img/evenings/la-luna-cover-600.avif 600w, img/evenings/la-luna-cover-1200.avif 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, 50vw">
-                  <source type="image/webp" srcset="img/evenings/la-luna-cover-600.webp 600w, img/evenings/la-luna-cover-1200.webp 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, 50vw">
-                  <img src="img/evenings/la-luna-cover-600.jpg" srcset="img/evenings/la-luna-cover-600.jpg 600w, img/evenings/la-luna-cover-1200.jpg 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, 50vw"
+                  <source type="image/avif" srcset="img/evenings/la-luna-cover-600.avif 600w, img/evenings/la-luna-cover-1200.avif 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, (min-width: 600px) 50vw, calc(100vw - 32px)">
+                  <source type="image/webp" srcset="img/evenings/la-luna-cover-600.webp 600w, img/evenings/la-luna-cover-1200.webp 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, (min-width: 600px) 50vw, calc(100vw - 32px)">
+                  <img src="img/evenings/la-luna-cover-600.jpg" srcset="img/evenings/la-luna-cover-600.jpg 600w, img/evenings/la-luna-cover-1200.jpg 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, (min-width: 600px) 50vw, calc(100vw - 32px)"
                        width="600" height="400" alt="" loading="lazy" decoding="async">
                 </picture>
               </span>
@@ -840,9 +840,9 @@
             <summary class="portfolio-cover" aria-label="Открыть альбом. Бал «Особое событие»">
               <span class="portfolio-cover__book">
                 <picture>
-                  <source type="image/avif" srcset="img/evenings/osoboe-sobytie-cover-600.avif 600w, img/evenings/osoboe-sobytie-cover-1200.avif 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, 50vw">
-                  <source type="image/webp" srcset="img/evenings/osoboe-sobytie-cover-600.webp 600w, img/evenings/osoboe-sobytie-cover-1200.webp 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, 50vw">
-                  <img src="img/evenings/osoboe-sobytie-cover-600.jpg" srcset="img/evenings/osoboe-sobytie-cover-600.jpg 600w, img/evenings/osoboe-sobytie-cover-1200.jpg 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, 50vw"
+                  <source type="image/avif" srcset="img/evenings/osoboe-sobytie-cover-600.avif 600w, img/evenings/osoboe-sobytie-cover-1200.avif 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, (min-width: 600px) 50vw, calc(100vw - 32px)">
+                  <source type="image/webp" srcset="img/evenings/osoboe-sobytie-cover-600.webp 600w, img/evenings/osoboe-sobytie-cover-1200.webp 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, (min-width: 600px) 50vw, calc(100vw - 32px)">
+                  <img src="img/evenings/osoboe-sobytie-cover-600.jpg" srcset="img/evenings/osoboe-sobytie-cover-600.jpg 600w, img/evenings/osoboe-sobytie-cover-1200.jpg 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, (min-width: 600px) 50vw, calc(100vw - 32px)"
                        width="600" height="400" alt="" loading="lazy" decoding="async">
                 </picture>
               </span>
@@ -898,9 +898,9 @@
             <summary class="portfolio-cover" aria-label="Открыть альбом. Secret Ball">
               <span class="portfolio-cover__book">
                 <picture>
-                  <source type="image/avif" srcset="img/evenings/secret-ball-cover-600.avif 600w, img/evenings/secret-ball-cover-1200.avif 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, 50vw">
-                  <source type="image/webp" srcset="img/evenings/secret-ball-cover-600.webp 600w, img/evenings/secret-ball-cover-1200.webp 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, 50vw">
-                  <img src="img/evenings/secret-ball-cover-600.jpg" srcset="img/evenings/secret-ball-cover-600.jpg 600w, img/evenings/secret-ball-cover-1200.jpg 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, 50vw"
+                  <source type="image/avif" srcset="img/evenings/secret-ball-cover-600.avif 600w, img/evenings/secret-ball-cover-1200.avif 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, (min-width: 600px) 50vw, calc(100vw - 32px)">
+                  <source type="image/webp" srcset="img/evenings/secret-ball-cover-600.webp 600w, img/evenings/secret-ball-cover-1200.webp 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, (min-width: 600px) 50vw, calc(100vw - 32px)">
+                  <img src="img/evenings/secret-ball-cover-600.jpg" srcset="img/evenings/secret-ball-cover-600.jpg 600w, img/evenings/secret-ball-cover-1200.jpg 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, (min-width: 600px) 50vw, calc(100vw - 32px)"
                        width="600" height="400" alt="" loading="lazy" decoding="async">
                 </picture>
               </span>
@@ -957,9 +957,9 @@
             <summary class="portfolio-cover" aria-label="Открыть альбом. Бал инноваций">
               <span class="portfolio-cover__book">
                 <picture>
-                  <source type="image/avif" srcset="img/evenings/bal-innovatsiy-cover-600.avif 600w, img/evenings/bal-innovatsiy-cover-1200.avif 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, 50vw">
-                  <source type="image/webp" srcset="img/evenings/bal-innovatsiy-cover-600.webp 600w, img/evenings/bal-innovatsiy-cover-1200.webp 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, 50vw">
-                  <img src="img/evenings/bal-innovatsiy-cover-600.jpg" srcset="img/evenings/bal-innovatsiy-cover-600.jpg 600w, img/evenings/bal-innovatsiy-cover-1200.jpg 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, 50vw"
+                  <source type="image/avif" srcset="img/evenings/bal-innovatsiy-cover-600.avif 600w, img/evenings/bal-innovatsiy-cover-1200.avif 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, (min-width: 600px) 50vw, calc(100vw - 32px)">
+                  <source type="image/webp" srcset="img/evenings/bal-innovatsiy-cover-600.webp 600w, img/evenings/bal-innovatsiy-cover-1200.webp 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, (min-width: 600px) 50vw, calc(100vw - 32px)">
+                  <img src="img/evenings/bal-innovatsiy-cover-600.jpg" srcset="img/evenings/bal-innovatsiy-cover-600.jpg 600w, img/evenings/bal-innovatsiy-cover-1200.jpg 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, (min-width: 600px) 50vw, calc(100vw - 32px)"
                        width="600" height="400" alt="" loading="lazy" decoding="async">
                 </picture>
               </span>
@@ -1015,9 +1015,9 @@
             <summary class="portfolio-cover" aria-label="Открыть альбом. Премьера сериала «История его служанки»">
               <span class="portfolio-cover__book">
                 <picture>
-                  <source type="image/avif" srcset="img/evenings/istoriya-ego-sluzhanki-cover-600.avif 600w, img/evenings/istoriya-ego-sluzhanki-cover-1200.avif 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, 50vw">
-                  <source type="image/webp" srcset="img/evenings/istoriya-ego-sluzhanki-cover-600.webp 600w, img/evenings/istoriya-ego-sluzhanki-cover-1200.webp 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, 50vw">
-                  <img src="img/evenings/istoriya-ego-sluzhanki-cover-600.jpg" srcset="img/evenings/istoriya-ego-sluzhanki-cover-600.jpg 600w, img/evenings/istoriya-ego-sluzhanki-cover-1200.jpg 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, 50vw"
+                  <source type="image/avif" srcset="img/evenings/istoriya-ego-sluzhanki-cover-600.avif 600w, img/evenings/istoriya-ego-sluzhanki-cover-1200.avif 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, (min-width: 600px) 50vw, calc(100vw - 32px)">
+                  <source type="image/webp" srcset="img/evenings/istoriya-ego-sluzhanki-cover-600.webp 600w, img/evenings/istoriya-ego-sluzhanki-cover-1200.webp 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, (min-width: 600px) 50vw, calc(100vw - 32px)">
+                  <img src="img/evenings/istoriya-ego-sluzhanki-cover-600.jpg" srcset="img/evenings/istoriya-ego-sluzhanki-cover-600.jpg 600w, img/evenings/istoriya-ego-sluzhanki-cover-1200.jpg 1200w" sizes="(min-width: 1920px) 480px, (min-width: 1200px) 25vw, (min-width: 900px) 30vw, (min-width: 600px) 50vw, calc(100vw - 32px)"
                        width="600" height="450" alt="" loading="lazy" decoding="async">
                 </picture>
               </span>

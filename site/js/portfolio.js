@@ -15,7 +15,8 @@ export function initPortfolio() {
   const position = paging.querySelector(".portfolio-reader__position");
   const pad = (n) => String(n).padStart(2, "0");
   const stage = section.querySelector(".portfolio__inner");
-  const lastPage = Math.max(0, albums.length - 2);
+  const phone = matchMedia("(max-width: 599px)");
+  let perPage, lastPage;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const pictures = albums.map(album => album.querySelector(".portfolio-cover__book img"));
   const clamp = n => Math.max(0, Math.min(1, n));
@@ -38,14 +39,14 @@ export function initPortfolio() {
     const at = travel > 0 ? clamp(-top / travel) * lastPage : 0;
     const first = Math.round(at);
     const entry = 0.55 * clamp(top / Math.max(1, stage.offsetHeight));
-    const position = reduced.matches ? first : at - entry;
+    const position = reduced.matches || phone.matches ? first : at - entry;
     if (position === lastPosition && first === page) return;
     lastPosition = position;
 
     const focused = document.activeElement?.closest(".portfolio-album");
     albums.forEach((album, index) => {
-      const offset = index - position - (albums.length > 1 ? 0.5 : 0);
-      const active = index === first || index === first + 1;
+      const offset = index - position - (perPage - 1) / 2;
+      const active = index >= first && index < first + perPage;
       album.toggleAttribute("data-preview", !active);
       album.querySelector("summary").tabIndex = active ? 0 : -1;
       album.hidden = reduced.matches ? !active : Math.abs(offset) > 2.25;
@@ -56,7 +57,7 @@ export function initPortfolio() {
     if (page !== first) {
       page = first;
       if (nearby) prepareImages();
-      const end = Math.min(first + 2, albums.length);
+      const end = Math.min(first + perPage, albums.length);
       range.textContent = (end === first + 1 ? pad(end) : pad(first + 1) + "–" + pad(end)) + " / " + pad(albums.length);
     }
     if (focused?.hasAttribute("data-preview")) albums[first].querySelector("summary").focus({ preventScroll: true });
@@ -70,20 +71,27 @@ export function initPortfolio() {
     return true;
   }
 
-  section.style.setProperty("--case-steps", lastPage);
+  function layout() {
+    perPage = phone.matches ? 1 : Math.min(2, albums.length);
+    lastPage = albums.length - perPage;
+    section.style.setProperty("--case-steps", lastPage);
+    gallery.dataset.strip = lastPage ? "long" : "short";
+    arrows.toggleAttribute("hidden", !lastPage);
+    page = -1;
+    syncPage();
+  }
   section.dataset.paired = "";
-  gallery.dataset.strip = lastPage ? "long" : "short";
   legend.hidden = false;
-  arrows.toggleAttribute("hidden", !lastPage);
   albums.forEach((album, index) => {
     album.querySelector(".portfolio-cover__number").textContent = pad(index + 1);
     const cover = album.querySelector("summary");
     const title = cover.querySelector(".portfolio-cover__name").textContent.trim();
     cover.setAttribute("aria-label", pad(index + 1) + " " + title + ". Открыть альбом");
     cover.setAttribute("aria-haspopup", "dialog");
-    if (lastPage) cover.setAttribute("aria-keyshortcuts", "ArrowLeft ArrowRight");
+    if (albums.length > 1) cover.setAttribute("aria-keyshortcuts", "ArrowLeft ArrowRight");
   });
-  syncPage();
+  layout();
+  phone.addEventListener("change", layout);
   new IntersectionObserver(([entry]) => {
     nearby = entry.isIntersecting;
     syncPage();
@@ -116,7 +124,7 @@ export function initPortfolio() {
     const point = event.touches[0];
     touch = !reader.open && lastPage && event.touches.length === 1
       ? { id: point.identifier, x: point.clientX, y: point.clientY, start: -section.getBoundingClientRect().top,
-          pitch: albums[page + 1].getBoundingClientRect().left - albums[page].getBoundingClientRect().left, page, dragging: false }
+          pitch: phone.matches ? gallery.clientWidth : albums[page + 1].getBoundingClientRect().left - albums[page].getBoundingClientRect().left, page, dragging: false }
       : null;
   }, { passive: true });
   section.addEventListener("touchmove", (event) => {

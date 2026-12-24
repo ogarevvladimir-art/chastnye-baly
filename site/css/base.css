@@ -67,7 +67,7 @@ body {
   background: var(--c-ink);
   color: var(--c-greige);
   font-family: var(--ff-sans);
-  font-size: 12px;
+  font-size: var(--fs-text);
   line-height: var(--lh-text);
   font-synthesis: none;
   font-kerning: normal;
@@ -224,8 +224,9 @@ em {
   --fs-m: 52;
   --fs-t: 96;
   --fs-d: 150;
+  --fs-min: 0px;
   line-height: 0.8;
-  letter-spacing: -0.05em;
+  letter-spacing: var(--tracking-serif);
 }
 
 /* H2 S десктопа 64 (строки hero, контакты); на телефоне и планшете — H2 */
@@ -234,7 +235,7 @@ em {
   --fs-t: 96;
   --fs-d: 64;
   line-height: 0.8;
-  letter-spacing: -0.05em;
+  letter-spacing: var(--tracking-serif);
 }
 
 /* «→ отправить»: Link/Submit 72 на десктопе, H2 на телефоне и планшете */
@@ -243,7 +244,7 @@ em {
   --fs-t: 96;
   --fs-d: 72;
   line-height: 0.8;
-  letter-spacing: -0.05em;
+  letter-spacing: var(--tracking-serif);
 }
 
 /* Часы / Stat: −7,5 % */
@@ -261,7 +262,7 @@ em {
   --fs-t: 160;
   --fs-d: 230;
   line-height: 0.8;
-  letter-spacing: -0.05em;
+  letter-spacing: var(--tracking-serif);
 }
 
 @media (min-width: 1024px) {
@@ -347,9 +348,9 @@ em {
 .t-text {
   font-family: var(--ff-sans);
   font-weight: 400;
-  font-size: 12px;
+  font-size: var(--fs-text);
   line-height: var(--lh-text);
-  letter-spacing: 0.02em;
+  letter-spacing: var(--tracking-text);
   text-transform: uppercase;
   color: var(--c-small, var(--c-greige));
 }
@@ -358,8 +359,8 @@ em {
 .t-label {
   font-family: var(--ff-sans);
   font-weight: 400;
-  font-size: 11px;
-  line-height: 1.4;
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
   letter-spacing: 0.4em;
   text-transform: uppercase;
   color: var(--c-small, var(--c-greige));
@@ -369,18 +370,18 @@ em {
 .t-field {
   font-family: var(--ff-sans);
   font-weight: 400;
-  font-size: 16px;
+  font-size: var(--fs-field);
   line-height: 1.3;
-  letter-spacing: 0.02em;
+  letter-spacing: var(--tracking-text);
 }
 
 /* Телефон и почта (Body/Fact 11): Unbounded 11, капс, +2 % */
 .t-fact {
   font-family: var(--ff-sans);
   font-weight: 400;
-  font-size: 11px;
-  line-height: 1.4;
-  letter-spacing: 0.02em;
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  letter-spacing: var(--tracking-text);
   text-transform: uppercase;
 }
 

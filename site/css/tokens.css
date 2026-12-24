@@ -35,8 +35,12 @@
 
   /* Отступы (space/… в Figma) */
   --sp-8: 8px;
+  --sp-12: 12px;
   --sp-16: 16px;
   --sp-24: 24px;
+  --sp-32: 32px;
+  --sp-48: 48px;
+  --sp-64: 64px;
   --sp-44: 44px;
   --sp-80: 80px;
   --sp-96: 96px;
@@ -73,7 +77,19 @@
   /* Фиксированные роли: телефон */
   --fs-lead: 24px;
   --fs-link: 24px;
-  --lh-text: 1.3;
+  /* Shared editorial roles. Short pinned scenes may tighten the vertical rhythm. */
+  --fs-text: 12px;
+  --fs-label: 11px;
+  --fs-field: 16px;
+  --fs-heading: calc(52 * var(--u));
+  --lh-text: 1.4;
+  --lh-label: 1.4;
+  --tracking-text: .02em;
+  --tracking-serif: -.05em;
+  --gap-heading: var(--sp-24);
+  --gap-copy: var(--sp-16);
+  --section-start: calc(var(--header-h) + var(--sp-16));
+  --section-end: var(--sp-48);
 
   /* Шапка: поля 16 / 32 / 32 (на десктопе шапка уже колонки: поля 32, а не 64) */
   --header-pad: 16px;
@@ -94,6 +110,11 @@
     --fs-lead: 30px;
     --fs-link: 30px;
     --lh-text: 1.5;
+    --fs-heading: calc(96 * var(--u));
+    --gap-heading: var(--sp-32);
+    --gap-copy: var(--sp-24);
+    --section-start: calc(var(--header-h) + var(--sp-24));
+    --section-end: var(--sp-64);
   }
 }
 
@@ -109,6 +130,9 @@
        опорный кадр 1440 × 900; x и колонки — × --u, мелкий текст и верхняя линия 104 — в px */
     --s: min(var(--u), calc(100vh / 900));
     --scr: 100vh;                /* экран блока (Д3): высота окна */
+    --fs-heading: calc(150 * var(--s));
+    --section-start: calc(var(--header-h) + var(--sp-32));
+    --section-end: var(--sp-80);
     --fs-lead: 36px;
     --fs-link: 30px;
   }
