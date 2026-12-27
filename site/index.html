@@ -41,7 +41,7 @@
   <link rel="stylesheet" href="css/cookies.css?v=de4da7a4e086">
   <script defer src="js/cookies.js?v=e01eb24d90d1"></script>
   <link rel="stylesheet" href="css/layout.css?v=9eea14ba4ea6">
-  <link rel="stylesheet" href="css/blocks.css?v=34fa5ed86829">
+  <link rel="stylesheet" href="css/blocks.css?v=29e8756a3f5b">
   <link rel="stylesheet" href="css/motion.css?v=75f14374b02e">
   <link rel="stylesheet" href="css/ore-variant.css?v=bcbf3a41c0dc">
   <link rel="stylesheet" href="css/music-poster.css?v=2254f555aca6">
@@ -64,17 +64,17 @@
   </script>
   <!-- Р-8: модули одним уровнем вместо цепочки. Только десктоп: там LCP — сборка «БАЛЫ» (ждёт модули, −0,65 с при замедлении);
        на телефоне LCP — фото hero, и ранние модули отнимают у него полосу (+0,26 с) -->
-  <link rel="modulepreload" href="js/main.js?v=ff27745af33a" media="(min-width: 1024px)">
+  <link rel="modulepreload" href="js/main.js?v=9873dbbf9584" media="(min-width: 1024px)">
   <link rel="modulepreload" href="js/motion.js?v=c1bf46445138" media="(min-width: 1024px)">
   <link rel="modulepreload" href="js/header.js?v=1410c84ea392" media="(min-width: 1024px)">
   <link rel="modulepreload" href="js/menu.js?v=e14898538a11" media="(min-width: 1024px)">
   <link rel="modulepreload" href="js/hf.js?v=4ef78d4e3bac" media="(min-width: 1024px)">
-  <link rel="modulepreload" href="js/blocks.js?v=d8f52a217b23" media="(min-width: 1024px)">
+  <link rel="modulepreload" href="js/blocks.js?v=5c62612ee926" media="(min-width: 1024px)">
   <link rel="modulepreload" href="js/portfolio.js?v=2ca23432f32a" media="(min-width: 1024px)">
   <link rel="modulepreload" href="js/music-poster.js?v=93996faaeaaf" media="(min-width: 1024px)">
   <link rel="modulepreload" href="js/states.js?v=ff75834c0694" media="(min-width: 1024px)">
   <link rel="modulepreload" href="js/switch.js?v=5fdc251fddc9" media="(min-width: 1024px)">
-  <script type="module" src="js/main.js?v=ff27745af33a" onerror="__nojs()"></script>
+  <script type="module" src="js/main.js?v=9873dbbf9584" onerror="__nojs()"></script>
 </head>
 <body>
   <a class="skip t-text" href="#main">К содержанию</a>
@@ -103,7 +103,7 @@
             <li><a class="menu__item" href="#music" aria-label="Музыка"><span class="menu__label t-label" aria-hidden="true">03 — Музыка</span><span class="menu__word t-menu" aria-hidden="true">Музыка</span></a></li>
             <li><a class="menu__item" href="#dancemaster" aria-label="Танцы"><span class="menu__label t-label" aria-hidden="true">04 — Танцы</span><span class="menu__word t-menu" aria-hidden="true">Танцы</span></a></li>
             <li><a class="menu__item" href="#show" aria-label="Шоу"><span class="menu__label t-label" aria-hidden="true">05 — Шоу</span><span class="menu__word t-menu" aria-hidden="true">Шоу</span></a></li>
-            <li><a class="menu__item" href="#assistant" aria-label="Ассистент"><span class="menu__label t-label" aria-hidden="true">06 — Ассистент</span><span class="menu__word t-menu" aria-hidden="true">Ассистент</span></a></li>
+            <li><a class="menu__item" href="#assistant" aria-label="Ассистенты"><span class="menu__label t-label" aria-hidden="true">06 — Ассистенты</span><span class="menu__word t-menu" aria-hidden="true">Ассистенты</span></a></li>
             <li><a class="menu__item" href="#lessons" aria-label="Уроки"><span class="menu__label t-label" aria-hidden="true">07 — Уроки</span><span class="menu__word t-menu" aria-hidden="true">Уроки</span></a></li>
             <li><a class="menu__item" href="#etiquette" aria-label="Этикет"><span class="menu__label t-label" aria-hidden="true">08 — Этикет</span><span class="menu__word t-menu" aria-hidden="true">Этикет</span></a></li>
             <li><a class="menu__item" href="#dresscode" aria-label="Дресс-код"><span class="menu__label t-label" aria-hidden="true">09 — Дресс-код</span><span class="menu__word t-menu" aria-hidden="true">Дресс-код</span></a></li>
@@ -472,72 +472,37 @@
       </div>
     </section>
 
-    <!-- 06 Assistant: page scroll advances the four themes inside a sticky stage. -->
-    <section class="s-assistant" id="assistant" data-surface="slate" aria-labelledby="asst-h" data-state="1">
-      <div class="asst__stage">
-        <header class="asst__intro">
-          <p class="asst__label t-label">06 — Ассистент</p>
-          <h2 class="asst__title" id="asst-h">
-            <span class="asst__line">Танцевальный</span>
-            <span class="asst__line">ассистент</span>
-          </h2>
-          <p class="asst__lead t-text">Танцевальный ассистент — Ваш партнёр на балу. Он подстраивается под Ваш темп, подсказывает движения и помогает танцевать уверенно, даже если опыта пока немного</p>
-        </header>
-        <div class="asst__list">
-          <article class="asst__item" id="asst-card-1">
-            <span class="asst__num t-label">01</span>
-            <h3 class="asst__q" aria-label="Танцевать вместе"><span class="asst__l" aria-hidden="true">Танцевать</span> <span class="asst__l" aria-hidden="true">вместе</span></h3>
-            <div class="asst__photo">
-            <picture>
-              <source type="image/avif" srcset="img/assistant/shy-d-448.avif 448w, img/assistant/shy-d-672.avif 672w, img/assistant/shy-d-896.avif 896w" sizes="(min-width: 1920px) 702px, (min-width: 1024px) 36.5vw, (min-width: 600px) 52vw, min(390px, 76vw)">
-              <source type="image/webp" srcset="img/assistant/shy-d-448.webp 448w, img/assistant/shy-d-672.webp 672w, img/assistant/shy-d-896.webp 896w" sizes="(min-width: 1920px) 702px, (min-width: 1024px) 36.5vw, (min-width: 600px) 52vw, min(390px, 76vw)">
-              <img src="img/assistant/shy-d-448.jpg" srcset="img/assistant/shy-d-448.jpg 448w, img/assistant/shy-d-672.jpg 672w, img/assistant/shy-d-896.jpg 896w"
-                   sizes="(min-width: 1920px) 702px, (min-width: 1024px) 36.5vw, (min-width: 600px) 52vw, min(390px, 76vw)" width="448" height="560" alt="Гость улыбается партнёрше в танце" loading="lazy" decoding="async">
-            </picture>
-            </div>
-            <div class="asst__a"><p class="asst__ans t-text">Ассистент танцует с Вами в паре, чтобы Вы могли участвовать в программе вечера вместе с остальными гостями</p></div>
-          </article>
-          <article class="asst__item" id="asst-card-2">
-            <span class="asst__num t-label">02</span>
-            <h3 class="asst__q" aria-label="Уверенность в танце"><span class="asst__l" aria-hidden="true">Уверенность</span> <span class="asst__l" aria-hidden="true">в танце</span></h3>
-            <div class="asst__photo">
-            <picture>
-              <source type="image/avif" srcset="img/assistant/cant-dance-d-448.avif 448w, img/assistant/cant-dance-d-672.avif 672w, img/assistant/cant-dance-d-896.avif 896w" sizes="(min-width: 1920px) 702px, (min-width: 1024px) 36.5vw, (min-width: 600px) 52vw, min(390px, 76vw)">
-              <source type="image/webp" srcset="img/assistant/cant-dance-d-448.webp 448w, img/assistant/cant-dance-d-672.webp 672w, img/assistant/cant-dance-d-896.webp 896w" sizes="(min-width: 1920px) 702px, (min-width: 1024px) 36.5vw, (min-width: 600px) 52vw, min(390px, 76vw)">
-              <img src="img/assistant/cant-dance-d-448.jpg" srcset="img/assistant/cant-dance-d-448.jpg 448w, img/assistant/cant-dance-d-672.jpg 672w, img/assistant/cant-dance-d-896.jpg 896w"
-                   sizes="(min-width: 1920px) 702px, (min-width: 1024px) 36.5vw, (min-width: 600px) 52vw, min(390px, 76vw)" width="448" height="560" alt="Ассистент танцует с гостьей" loading="lazy" decoding="async">
-            </picture>
-            </div>
-            <div class="asst__a"><p class="asst__ans t-text">Необязательно знать сложные фигуры, чтобы получать удовольствие от танца. Ассистент подскажет шаги, поможет держать ритм и поддержит, если Вы собьётесь</p></div>
-          </article>
-          <article class="asst__item" id="asst-card-3">
-            <span class="asst__num t-label">03</span>
-            <h3 class="asst__q" aria-label="Первые шаги на балу"><span class="asst__l" aria-hidden="true">Первые шаги</span> <span class="asst__l" aria-hidden="true">на балу</span></h3>
-            <div class="asst__photo">
-            <picture>
-              <source type="image/avif" srcset="img/assistant/first-steps-300.avif 300w, img/assistant/first-steps-500.avif 500w, img/assistant/first-steps-666.avif 666w" sizes="(min-width: 1920px) 702px, (min-width: 1024px) 36.5vw, (min-width: 600px) 52vw, min(390px, 76vw)">
-              <source type="image/webp" srcset="img/assistant/first-steps-300.webp 300w, img/assistant/first-steps-500.webp 500w, img/assistant/first-steps-666.webp 666w" sizes="(min-width: 1920px) 702px, (min-width: 1024px) 36.5vw, (min-width: 600px) 52vw, min(390px, 76vw)">
-              <img src="img/assistant/first-steps-500.jpg" srcset="img/assistant/first-steps-300.jpg 300w, img/assistant/first-steps-500.jpg 500w, img/assistant/first-steps-666.jpg 666w"
-                   sizes="(min-width: 1920px) 702px, (min-width: 1024px) 36.5vw, (min-width: 600px) 52vw, min(390px, 76vw)" width="666" height="666" alt="Двое гостей держатся за руки и делают шаг навстречу друг другу на паркете" loading="lazy" decoding="async">
-            </picture>
-            </div>
-            <div class="asst__a"><p class="asst__ans t-text">Вы можете начать танцевать прямо на балу, без предварительных уроков. Ассистент покажет основные движения, и Вы сразу попробуете их под музыку</p></div>
-          </article>
-          <article class="asst__item" id="asst-card-4">
-            <span class="asst__num t-label">04</span>
-            <h3 class="asst__q" aria-label="В паре с ассистентом"><span class="asst__l" aria-hidden="true">В паре с</span> <span class="asst__l" aria-hidden="true">ассистентом</span></h3>
-            <div class="asst__photo">
-            <picture>
-              <source type="image/avif" srcset="img/assistant/no-partner-d-448.avif 448w, img/assistant/no-partner-d-672.avif 672w, img/assistant/no-partner-d-896.avif 896w" sizes="(min-width: 1920px) 702px, (min-width: 1024px) 36.5vw, (min-width: 600px) 52vw, min(390px, 76vw)">
-              <source type="image/webp" srcset="img/assistant/no-partner-d-448.webp 448w, img/assistant/no-partner-d-672.webp 672w, img/assistant/no-partner-d-896.webp 896w" sizes="(min-width: 1920px) 702px, (min-width: 1024px) 36.5vw, (min-width: 600px) 52vw, min(390px, 76vw)">
-              <img src="img/assistant/no-partner-d-448.jpg" srcset="img/assistant/no-partner-d-448.jpg 448w, img/assistant/no-partner-d-672.jpg 672w, img/assistant/no-partner-d-896.jpg 896w"
-                   sizes="(min-width: 1920px) 702px, (min-width: 1024px) 36.5vw, (min-width: 600px) 52vw, min(390px, 76vw)" width="448" height="560" alt="Пары кружатся в зале" loading="lazy" decoding="async">
-            </picture>
-            </div>
-            <div class="asst__a"><p class="asst__ans t-text">Если Вы пришли одни или Ваш спутник не танцует, ассистент составит Вам пару для вальса и других танцев программы</p></div>
-          </article>
-        </div>
-      </div>
+    <!-- 06 Assistant: both roles share one desktop screen and follow in order on phones. -->
+    <section class="partners" id="assistant" data-surface="slate" aria-labelledby="asst-h">
+      <header class="partners__intro">
+        <h2 class="partners__title t-label" id="asst-h">06 — Танцевальные ассистенты</h2>
+        <p class="partners__lead t-text">Мы приглашаем на бал профессиональных партнёров и&nbsp;партнёрш. Они составят Вам пару, если Вы пришли одни или Ваш спутник не&nbsp;танцует</p>
+      </header>
+      <figure class="partners__man">
+        <figcaption>
+          <h3 class="partners__phrase">Для <em>дам</em></h3>
+          <span class="partners__role t-text">Профессиональные партнёры</span>
+        </figcaption>
+        <picture>
+          <source type="image/avif" srcset="img/assistant/partner-400.avif 400w, img/assistant/partner-800.avif 800w, img/assistant/partner-1200.avif 1200w" sizes="auto, (min-width: 1024px) min(26vw, 42vh, 472px), (min-width: 600px) calc(36.96vw - 24px), min(355px, 81vw - 26px)">
+          <source type="image/webp" srcset="img/assistant/partner-400.webp 400w, img/assistant/partner-800.webp 800w, img/assistant/partner-1200.webp 1200w" sizes="auto, (min-width: 1024px) min(26vw, 42vh, 472px), (min-width: 600px) calc(36.96vw - 24px), min(355px, 81vw - 26px)">
+          <img src="img/assistant/partner-800.jpg" srcset="img/assistant/partner-400.jpg 400w, img/assistant/partner-800.jpg 800w, img/assistant/partner-1200.jpg 1200w"
+               sizes="auto, (min-width: 1024px) min(26vw, 42vh, 472px), (min-width: 600px) calc(36.96vw - 24px), min(355px, 81vw - 26px)" width="2667" height="4000" alt="Кавалер в чёрном фраке и белой бабочке танцует с дамой" loading="lazy" decoding="async">
+        </picture>
+      </figure>
+      <figure class="partners__women">
+        <figcaption>
+          <h3 class="partners__phrase">Для <em>кавалеров</em></h3>
+          <span class="partners__role t-text">Профессиональные партнёрши</span>
+        </figcaption>
+        <picture>
+          <source type="image/avif" srcset="img/assistant/partners-480.avif 480w, img/assistant/partners-960.avif 960w, img/assistant/partners-1440.avif 1440w, img/assistant/partners-1920.avif 1920w" sizes="auto, (min-width: 1024px) min(53vw, 94vh, 948px), (min-width: 600px) calc(58vw - 37px), calc(100vw - 32px)">
+          <source type="image/webp" srcset="img/assistant/partners-480.webp 480w, img/assistant/partners-960.webp 960w, img/assistant/partners-1440.webp 1440w, img/assistant/partners-1920.webp 1920w" sizes="auto, (min-width: 1024px) min(53vw, 94vh, 948px), (min-width: 600px) calc(58vw - 37px), calc(100vw - 32px)">
+          <img src="img/assistant/partners-960.jpg" srcset="img/assistant/partners-480.jpg 480w, img/assistant/partners-960.jpg 960w, img/assistant/partners-1440.jpg 1440w, img/assistant/partners-1920.jpg 1920w"
+               sizes="auto, (min-width: 1024px) min(53vw, 94vh, 948px), (min-width: 600px) calc(58vw - 37px), calc(100vw - 32px)" width="4000" height="2667" alt="Танцевальные ассистентки в белых платьях" loading="lazy" decoding="async">
+        </picture>
+      </figure>
+      <p class="partners__note t-text">Если Вы танцуете впервые, ассистенты подстроятся под Ваш темп, подскажут шаги и&nbsp;помогут держать ритм</p>
     </section>
 
     <!-- 07 Уроки (Ц3, 2026-10-27): экран E «гигант и капс на осях» — фраза «Подготовка к балу» вводит гиганта «Уроки»,
@@ -1199,7 +1164,7 @@
       <p class="t-label">Контакты</p>
       <a href="tel:+79052892525"><span class="nw">+7 905 289-25-25</span></a>
       <a href="mailto:irinaogareva@plyaskin.events">irinaogareva@plyaskin.events</a>
-      <p class="site-footer__meetings">Санкт-Петербург<br>Встречи по&nbsp;предварительной договорённости</p>
+      <p class="site-footer__meetings">Санкт-Петербург · Москва<br>Встречи по&nbsp;предварительной договорённости</p>
     </div>
 
     <div class="site-footer__info">

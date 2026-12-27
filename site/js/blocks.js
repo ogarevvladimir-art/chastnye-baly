@@ -113,95 +113,6 @@ function initShow() {
   });
 }
 
-function initAssistant() {
-  const section = document.querySelector(".s-assistant");
-  if (!section) return;
-  const stage = section.querySelector(".asst__stage");
-  const list = section.querySelector(".asst__list");
-  const cards = [...list.children];
-  const bar = document.createElement("div");
-  bar.className = "asst__tabs";
-  bar.setAttribute("role", "tablist");
-  bar.setAttribute("aria-labelledby", "asst-h");
-  const buttons = cards.map((card) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.id = card.id + "-tab";
-    button.setAttribute("role", "tab");
-    button.setAttribute("aria-controls", card.id);
-    const number = document.createElement("span");
-    number.textContent = card.querySelector(".asst__num").textContent;
-    number.setAttribute("aria-hidden", "true");
-    const name = document.createElement("span");
-    name.className = "asst__tab-name";
-    name.textContent = card.querySelector("h3").getAttribute("aria-label");
-    button.append(number, name);
-    bar.append(button);
-    return button;
-  });
-  list.before(bar);
-
-  section.style.setProperty("--asst-intervals", cards.length - 1);
-  const select = tabs(bar, buttons, seek);
-  let active = 0;
-  function show(n) {
-    if (active === n) return;
-    active = n;
-    section.dataset.state = String(n);
-    cards.forEach((card, i) => {
-      card.inert = section.hasAttribute("data-switcher") && i + 1 !== n;
-    });
-    select(n);
-  }
-
-  function fit() {
-    const top = Math.min(0, document.documentElement.clientHeight - stage.offsetHeight);
-    stage.style.setProperty("--asst-pin-top", top + "px");
-  }
-  function layout() {
-    const pin = !reducedMotion.matches;
-    const interactive = pin || desk.matches;
-    const entering = pin && !section.hasAttribute("data-pin");
-    section.toggleAttribute("data-pin", pin);
-    if (entering) section.dataset.pin = "initial";
-    section.toggleAttribute("data-switcher", interactive);
-    cards.forEach((card, i) => {
-      if (interactive) {
-        card.setAttribute("role", "tabpanel");
-        card.setAttribute("aria-labelledby", buttons[i].id);
-        card.tabIndex = 0;
-      } else {
-        card.removeAttribute("role");
-        card.removeAttribute("aria-labelledby");
-        card.removeAttribute("tabindex");
-      }
-    });
-    active = 0;
-    show(Number(section.dataset.state));
-    // The stage measurement commits the first topic without fading the static list.
-    fit();
-    if (entering) section.dataset.pin = "";
-  }
-  layout();
-  const stepTop = scrollSteps(section, stage, cards.length, show, () => section.hasAttribute("data-pin"));
-  function seek(n) {
-    if (section.hasAttribute("data-pin")) {
-      const y = stepTop(n);
-      if (y !== null) window.scrollTo({ top: y, behavior: "instant" });
-    }
-    show(n);
-  }
-  buttons.forEach((button, i) => {
-    button.addEventListener("pointerenter", (event) => {
-      if (event.pointerType === "mouse" && !section.hasAttribute("data-pin")) show(i + 1);
-    });
-  });
-  desk.addEventListener("change", layout);
-  reducedMotion.addEventListener("change", layout);
-  new ResizeObserver(fit).observe(stage);
-  window.addEventListener("resize", fit);
-}
-
 // 07 (десктоп «в экран», Ц3): лесенка фрагментов стоит низом на экран − 102k, ступени 0 / 40k / 80k, высоты фрагментов h_i
 // (метка + 12,6 + капс) — px. k — наибольшее ≤ s, при котором фрагмент 1 на 24 ниже фразы (низ 104 + 168k),
 // а фрагмент 2 (и 3 — он ещё ниже) — на 24 ниже гиганта (низ 104 + 356k)
@@ -230,7 +141,7 @@ function initLessons() {
 
 // Каждый блок отдельно: ошибка в одном не останавливает остальные
 export function initBlocks() {
-  for (const init of [initPrep, initEvening, initMusic, initDancemaster, initShow, initAssistant, initLessons]) {
+  for (const init of [initPrep, initEvening, initMusic, initDancemaster, initShow, initLessons]) {
     try {
       init();
     } catch (err) {
